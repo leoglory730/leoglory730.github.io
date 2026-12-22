@@ -1,16 +1,22 @@
 """Rebuild the public snapshot from the bilingual CSVs. Python 3.10+ standard library."""
 from datetime import date
 from pathlib import Path
-import csv, io, json, sqlite3, tempfile, zipfile, re, math
+import calendar, csv, io, json, sqlite3, tempfile, zipfile, re, math
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
 META=json.loads((ROOT/'release.json').read_text())
-ORDER='sources instruments events rules levy_windows passenger_rates outcomes airport_scope operator_scope'.split()
+ORDER='sources instruments events policy_changes rules levy_windows passenger_rates outcomes airport_scope operator_scope'.split()
 FK=dict(source_id='sources',instrument_id='instruments',event_id='events')
-NUM={'previous_year':'INTEGER','current_year':'INTEGER','year':'INTEGER','year_from':'INTEGER','year_to':'INTEGER','sgd_per_pax':'REAL','value':'REAL','upper_value':'REAL'}
+NUM={'before_value':'REAL','after_value':'REAL','previous_year':'INTEGER','current_year':'INTEGER','year':'INTEGER','year_from':'INTEGER','year_to':'INTEGER','sgd_per_pax':'REAL','value':'REAL','upper_value':'REAL'}
 def check(condition,message):
     if not condition: raise ValueError(message)
+def end_date(v):
+    # For chronology only, never turn a period into an invented observation date.
+    if re.fullmatch(r'[0-9]{4}',v):return date(int(v),12,31).isoformat()
+    if re.fullmatch(r'[0-9]{4}-[0-9]{2}',v):
+        return v+'-'+str(calendar.monthrange(*map(int,v.split('-')))[1])
+    return date.fromisoformat(v).isoformat()
 def read_table(name):
     with (ROOT/'data'/f'{name}.csv').open(encoding='utf-8-sig',newline='') as f:
         reader=csv.DictReader(f)
@@ -28,7 +34,11 @@ def read_table(name):
                     r[k]=(int if NUM[k]=='INTEGER' else float)(v)
                     check(math.isfinite(r[k]),loc)
                 elif not v: r[k]=None
-                elif k in ('event_date','document_date','known_from','sales_from','departure_from','data_cutoff'):
+                elif k in ('event_date','document_date','prior_date'):
+                    check(end_date(v)<=META['as_of'],loc)
+                elif k in ('before_date','after_date'):
+                    date.fromisoformat(v)
+                elif k in ('known_from','sales_from','departure_from','data_cutoff'):
                     date.fromisoformat(v)
                     if k not in ('sales_from','departure_from'):check(v<=META['as_of'],loc)
                 elif k=='url':check(urlparse(v).scheme=='https' and urlparse(v).hostname,loc)
@@ -47,6 +57,8 @@ def store(db,name,rows):
     def definition(k):
         a=k+' '+NUM.get(k,'TEXT')
         if k==cols[0]:return a+' PRIMARY KEY NOT NULL'
+        if k=='prior_event_id':return a+' NOT NULL REFERENCES events(event_id)'
+        if k=='prior_source':return a+' NOT NULL REFERENCES sources(source_id)'
         if k in FK:return a+' NOT NULL REFERENCES '+FK[k]+'('+k+')'
         return a
     db.execute('CREATE TABLE '+name+' ('+', '.join(map(definition,cols))+')')
@@ -85,6 +97,43 @@ def validate(db):
                 values=dict(rows)
                 check(len(rows)==3 and abs(values['total']-values['main']-values['ptl'])<.00101,'UK rounded sum')
     check(not sql("SELECT rate_id FROM passenger_rates WHERE sgd_per_pax<=0"),'Passenger rate')
+    check(not sql("""SELECT p.change_id FROM policy_changes p
+        JOIN events a ON a.event_id=p.prior_event_id JOIN events b ON b.event_id=p.event_id
+        JOIN instruments i ON i.instrument_id=a.instrument_id
+        JOIN sources s ON s.source_id=p.prior_source JOIN sources t ON t.source_id=p.source_id
+        WHERE a.event_date<>p.prior_date OR b.event_date<>p.event_date OR p.prior_date>p.event_date
+        OR p.instrument_id<>b.instrument_id OR p.market<>i.market OR p.market<>s.market OR p.market<>t.market
+        OR p.decision_group IS NULL OR p.prior_locator IS NULL OR p.locator IS NULL
+        OR p.topic_en IS NULL OR p.before_en IS NULL OR p.after_en IS NULL OR p.interpretation_en IS NULL
+        OR (before_date IS NULL)<>(after_date IS NULL) OR (before_value IS NULL)<>(after_value IS NULL)
+        OR (before_date IS NOT NULL)<>(unit IS 'date') OR (before_value IS NOT NULL)<>(unit IS NOT NULL AND unit<>'date')
+        OR (change_type='deferred' AND (before_date>=after_date OR before_value>=after_value))
+        OR (change_type='unchanged' AND before_value<>after_value)
+        OR (change_type='ended' AND prior_stage<>'in_force')"""),'Change pair, scope or status mismatch')
+    check(not sql("""SELECT 1 FROM events JOIN instruments USING(instrument_id)
+        JOIN sources ON sources.source_id=events.source_id WHERE instruments.market<>sources.market"""),'Source market')
+    for k,stage,metric,v,w in sql("""SELECT change_id,prior_stage,metric,before_value,after_value
+        FROM policy_changes WHERE market='EU' AND unit='pct' AND before_value IS NOT NULL"""):
+        name,year=metric.rsplit('_',1)
+        versions=('EP2022' if stage=='parliament_position' else 'COM(2021)561','2023/2405')
+        values=dict(db.execute("SELECT version,value FROM rules WHERE instrument_id='EU-S' AND metric=? AND year_from=? AND operator='annual_min'",(name,year)))
+        check([values[ver] for ver in versions]==[v,w],k)
+    for k,city,rate in sql("SELECT change_id,substr(metric,6),after_value FROM policy_changes WHERE unit='sgd_per_pax'"):
+        check(db.execute("SELECT sgd_per_pax FROM passenger_rates WHERE lower(example_en)=? AND cabin='economy'",(city,)).fetchall()==[(rate,)],k)
+    check(not sql("""SELECT p.change_id FROM policy_changes p JOIN instruments i USING(instrument_id)
+        WHERE p.market<>i.market OR (p.change_type='not_retained' AND p.prior_stage NOT IN ('parliament_position','council_position'))
+        OR p.status IS NULL OR p.prior_stage IS NULL OR p.change_type IS NULL"""),'Change baseline or market')
+    for key,metric,old,new in sql("SELECT change_id,metric,before_value,after_value FROM policy_changes WHERE status='pending_approval' AND unit='pct'"):
+        name,year=metric.rsplit('_',1)
+        basis='main_obligation' if name=='hefa_cap' else 'total_fuel'
+        values=dict(db.execute("SELECT version,value FROM rules WHERE instrument_id='UK-M' AND metric=? AND year_from=? AND basis=?",(name,year,basis)))
+        check(values.get('base')==old and values.get('proposal')==new,key)
+    for k,m,a,b,v,w in sql("SELECT change_id,metric,prior_event_id,event_id,before_date,after_date FROM policy_changes WHERE market='SG' AND unit='date'"):
+        traffic,field=m.split('_',1)
+        field=field.rsplit('_',1)[0]
+        check(field in ('sales_from','departure_from'),k)
+        dates=dict(db.execute('SELECT event_id,'+field+' FROM levy_windows WHERE traffic=?',(traffic,)))
+        check([dates[a],dates[b]]==[v,w],k)
 def to_csv(rows):
     out=io.StringIO()
     w=csv.DictWriter(out,fieldnames=rows[0],lineterminator='\n')
@@ -108,6 +157,8 @@ def pack(data,db_path):
         add('saf.sqlite',db_path.read_bytes())
 def main():
     data={name:read_table(name) for name in ORDER}
+    times=[end_date(e['event_date']) for e in data['events']]
+    check(times==sorted(times),'Events must be chronological')
     data['list_changes']=changes(data)
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'saf.sqlite'
@@ -117,6 +168,13 @@ def main():
             store(db,name,rows)
             check(db.execute('SELECT * FROM '+name+' ORDER BY rowid').fetchall()==[tuple(r.values()) for r in rows],name+' SQLite round trip')
         db.executescript("""
+        CREATE INDEX history_group ON policy_changes(market, decision_group, change_type);
+        CREATE VIEW evidence_pairs AS
+          SELECT p.*, a.document_date AS prior_document_date,b.document_date AS document_date,
+                 a.url AS prior_url,b.url AS url, round(p.after_value-p.before_value,6) AS value_change,
+                 CAST(julianday(p.after_date)-julianday(p.before_date) AS INTEGER) AS days_shifted
+          FROM policy_changes p JOIN sources a ON p.prior_source=a.source_id
+          JOIN sources b ON p.source_id=b.source_id;
         CREATE INDEX rule_period ON rules(instrument_id, year_from, year_to, metric);
         CREATE VIEW reported AS SELECT i.market,o.*,s.document_date,s.url FROM outcomes o JOIN instruments i USING(instrument_id) JOIN sources s ON o.source_id=s.source_id;
         CREATE VIEW schedule AS SELECT i.market,r.*,s.document_date,s.url FROM rules r JOIN instruments i USING(instrument_id) JOIN sources s ON r.source_id=s.source_id;

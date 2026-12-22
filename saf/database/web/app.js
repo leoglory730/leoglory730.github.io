@@ -10,14 +10,14 @@ const get=id=>$(id).value;
 const param=new URLSearchParams(location.search);
 const pick=(key,choices,fallback)=>choices.includes(param.get(key))?param.get(key):fallback;
 let lang=pick('lang',['en','zh'],'en');
-let view=pick('view',['lab','history','scope','data'],'lab');
+let view=pick('view',['lab','changes','history','scope','data'],'lab');
 let market=pick('market',['EU','SG','UK','HK','all'],view==='lab'?'EU':'all');
 if(view==='lab'&&market==='all')market='EU';
 const t=(a,b)=>lang==='en'?a:b;
 const field=(r,k)=>r[k+'_'+lang]??r[k]??'';
 const countries=()=>({all:t('All markets','全部辖区'),EU:t('European Union','欧盟'),SG:t('Singapore','新加坡'),UK:t('United Kingdom','英国'),HK:t('Hong Kong','中国香港')});
 const tables=()=>({
- rules:t('Policy rules','规则参数'),events:t('Policy events','政策事件'),instruments:t('Instruments','政策工具'),
+ policy_changes:t('Policy changes','政策变更'),rules:t('Policy rules','规则参数'),events:t('Policy events','政策事件'),instruments:t('Instruments','政策工具'),
  outcomes:t('Reported outcomes','实施结果'),airport_scope:t('Airport lists','机场年度名录'),operator_scope:t('Operator lists','运营人年度名录'),
  list_changes:t('List comparison','名录变化'),levy_windows:t('Levy dates','客货征费窗口'),passenger_rates:t('Passenger rates','旅客费率'),sources:t('Sources','原始文件')
 });
@@ -86,20 +86,90 @@ function lab(){
  })
 }
 const labels={
+ council_position:'理事会立场',negotiation:'谈判',month_only:'仅知月份',meeting:'会议',relaxed:'放宽要求',not_retained:'谈判未保留',not_selected:'未采纳',ended:'已终止',on_hold:'暂缓',review:'继续评估',strengthened:'加强或扩大范围',unchanged:'维持原值',clarified:'明确范围或目标',redesigned:'调整设计',estimate_revised:'估算修订',
+ announced_plan:'已公布计划',assessment_option:'评估备选',commission_proposal:'欧委会提案',consultation_option:'咨询备选',decision:'政府决定',estimate:'初步估算',parliament_position:'议会立场',policy_preference:'政策倾向',stakeholder_request:'参与者建议',statutory_review:'法定评估',
+ confirmed:'已确认',not_chosen:'未选用',planned:'拟实施',preference:'初步倾向',rejected:'明确否决',reported_delay:'已说明延误',screened_out:'初评剔除',superseded:'已被后续安排替代',under_review:'研究中',allocation:'分配',amendment:'修正案',assent:'批准',assessment:'评估',plan:'规划',procurement:'采购',referral:'送交审查',roadmap:'路线图',royal_assent:'御准',signature:'签署',guidance_release:'发布指南',official_journal:'公报发布',opened:'启动',speech:'讲话',vote:'表决',year_only:'仅知年份',date:'日期',gbp_per_litre:'英镑/升等值',passengers:'人次',sgd_per_pax:'新元/人',kt:'千吨',min_ghg_saving:'最低减排率',initial_tender:'首批招标量',
  published:'公布',application:'开始适用',made:'制定',in_force:'生效',government_response:'政府回应',guidance_update:'指南更新',announced:'宣布',deferred:'延期',split:'客货分开',policy_address:'施政报告',reaffirmed:'重申',proposal:'提案',general_approach:'共同立场',provisional_agreement:'临时协议',adoption:'通过',consultation:'咨询',institution:'机构设立',trial:'试点',study_update:'研究进度',release:'数据发布',page_update:'网页更新',historical_target:'历史目标',historical_proposal:'历史提案',enacted:'已制定',pending_approval:'待批准',target:'目标',conditional_target:'有条件目标',study:'研究',listed:'列名',not_listed:'未列名',listed_uncertain:'范围待确认',struck_out:'原文划除',pax:'旅客',cargo:'货物',airport:'机场',operator:'运营人',economy:'经济舱及超经',premium:'商务及头等舱',base:'既定',total_fuel:'总燃料',obligated_energy:'供应商义务基数',main_obligation:'主项义务',main:'主项',ptl:'电制液体燃料',total:'合计',hefa_cap:'HEFA 上限',annual_min:'年度下限',period_avg_min:'期间平均下限',max:'上限',min:'下限',gt:'超过',rate:'费率',range:'区间',goal_start:'目标起点',deadline:'期限',obligation:'义务',allowed:'允许',saf_total:'SAF 总份额',synthetic:'合成燃料',uplift:'加油比例',airport_pooling:'跨机场加权',saf_fine_floor:'罚款下限',main_buyout:'主项买断',ptl_buyout:'PtL 买断',carry_forward_main:'主项结转',scope1_threshold:'范围一门槛',uplift_goal:'加注目标',consumption_goal:'使用目标',mandate_study:'强制机制研究',pct:'百分数',million_t:'百万吨',million_L:'百万升',million_certificates:'百万张',count:'数量',flag:'标志',multiple:'倍数',year:'年份',reported:'报告值',final:'最终值',corrected:'更正版',law:'法规',statement:'声明',scope_list:'名录',announcement:'公告',statistics:'统计',agency_page:'机构网页',guidance:'指南',response:'回应',updated:'更新'
 };
 const header={
+ topic:'议题',before:'原方案',after:'后续安排',interpretation:'说明',prior_source:'原方案来源',prior_locator:'原方案出处',before_value:'原值',after_value:'新值',before_date:'原定日期',after_date:'调整日期',prior_date:'基准事件日期',prior_stage:'原方案阶段',change_type:'变化类型',prior_event_id:'基准事件编号',decision_group:'决策组',
  date_type:'日期类型',source_type:'来源类别',document_date:'文件日期',title:'标题',url:'原文',issuer:'发布机构',source_id:'来源',locator:'原文位置',instrument_id:'工具编号',market:'辖区',actor:'主体',scope:'适用范围',mechanism:'政策工具',settlement:'履约安排',rule_id:'规则编号',version:'版本',status:'状态',metric:'指标',year_from:'起始年',year_to:'截止年',operator:'约束',value:'数值',upper_value:'上界',unit:'单位',basis:'分母或口径',note:'注释',event_id:'事件编号',event_date:'事件日期',event_type:'类型',detail:'事件',window_id:'窗口编号',known_from:'公告日期',traffic:'类别',sales_from:'销售起算日',departure_from:'离港起算日',rate_id:'费率编号',band:'区域',cabin:'客舱',sgd_per_pax:'每人新元',areas:'覆盖地区',example:'示例',outcome_id:'结果编号',year:'年份',population:'统计口径',release:'发布版本',data_cutoff:'数据截止日',airport_year:'机场年度编号',icao:'ICAO',iso2:'国家代码',listing:'列名状态',operator_year:'运营人年度编号',crco_id:'CRCO 编号',operator_name:'运营人原名',operator_state:'原文所属地',change_id:'记录编号',kind:'类别',match_key:'匹配码',name:'名称',previous_year:'前期年份',previous_status:'前期列名',current_year:'后期年份',current_status:'后期列名',previous_source:'前期来源',current_source:'后期来源'
 };
 function nice(s){return String(s).replaceAll('_',' ').replace(/^./,a=>a.toUpperCase())}
-function term(s){return t(nice(s),labels[s]||s)}
+function term(s){return t(({ptl:'PtL',hefa_cap:'HEFA cap',min_ghg_saving:'Minimum GHG saving',on_hold:'On hold',not_retained:'Not retained in negotiations',relaxed:'Requirement eased',strengthened:'Stronger or broader',in_force:'In force',sgd_per_pax:'SGD per passenger',gbp_per_litre:'GBP per litre equivalent'})[s]||nice(s),labels[s]||s)}
 const selected=(r,m)=>m==='all'||rowMarket(r)===m;
+// Imprecise periods enter a date-filtered timeline only when the whole period has elapsed.
+function periodEnd(x){
+ if(x.length===4)return x+'-12-31';
+ if(x.length===7){const [y,m]=x.split('-');return x+'-'+new Date(Date.UTC(+y,+m,0)).getUTCDate()}
+ return x
+}
+const focusTypes=['relaxed','deferred','not_selected','not_retained','on_hold','ended'];
+const kinds=[...focusTypes,'review','strengthened','unchanged','redesigned','clarified','estimate_revised'];
+const values=k=>[...new Set(D.policy_changes.map(r=>r[k]))].sort();
+let kind=pick('kind',['all','focus',...kinds],'all'),stage=pick('stage',values('prior_stage'),'all'),outcome=pick('status',values('status'),'all');
+const choice=(id,label,keys,v,first)=>sel(id,label,[['all',first],...keys.map(k=>[k,k==='focus'?t('Easing, delays & dropped options','放宽、延期、搁置与退出'):term(k)])],v);
+function comparisons(){
+ tab='policy_changes';
+ $('panel').innerHTML='<article class="card compareTop">'+
+ '<div class="line"><h3>'+t('How did the policy change?','政策后来怎么改了？')+'</h3><span class="over" id="totals" aria-live="polite"></span></div>'+
+ hint(t('Each comparison follows one provision. A decision can change several years or dates. Check the original stage before treating a change as a rollback.','每条对照跟踪一项条款。一次决策可以改变多个年份或日期，判断政策是否退坡时请先看原方案所处阶段。'))+
+ '<div class="compareControls">'+choice('kind',t('Change','变化类型'),['focus',...kinds],kind,t('All changes','全部变化'))+
+ choice('stage',t('Starting point','原方案阶段'),values('prior_stage'),stage,t('Any starting point','全部阶段'))+
+ choice('outcome',t('Outcome status','结果状态'),values('status'),outcome,t('Any status','全部状态'))+
+ '<label>'+t('Search both languages','双语检索')+'<input id="query" type="search" placeholder="'+t('e.g. 2050, HEFA, cargo','例如 2050、HEFA、货运')+'"></label></div>'+
+ '<div class="line actions"><div class="tools"><button id="focus">'+t('Easing, delays & dropped options','只看放宽、延期、搁置与退出')+'</button><button id="clear">'+t('Clear filters','重置筛选')+'</button></div><div class="tools"><span id="count" class="tag"></span><button id="export" class="primary">'+t('Export CSV','导出 CSV')+'</button></div></div></article>';
+ $('db').innerHTML='<div id="rows"></div><div class="line pager"><span id="position"></span><div class="tools"><button id="prev">'+t('Previous','上一页')+'</button><button id="next">'+t('Next','下一页')+'</button></div></div>';
+ const refresh=()=>{
+  kind=get('kind');stage=get('stage');outcome=get('outcome');
+  $('focus').setAttribute('aria-pressed',String(kind==='focus'));
+  updateRows();writeUrl()
+ };
+ for(const k of ['kind','stage','outcome'])$(k).onchange=refresh;
+ $('query').oninput=updateRows;
+ $('export').onclick=download;
+ $('clear').onclick=()=>{$('kind').value=$('stage').value=$('outcome').value='all';$('query').value='';refresh()};
+ $('focus').onclick=()=>{$('kind').value=kind==='focus'?'all':'focus';refresh()};
+ for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=n;pageRows();$('panel').scrollIntoView?.({block:'start'})};
+ refresh()
+}
+function drawComparisons(){
+ const start=page*batch(),n=rows.length;
+ $('count').textContent=n+t(' comparisons',' 条对照');
+ $('totals').textContent=new Set(rows.map(r=>r.decision_group)).size+t(' decision groups',' 个决策组');
+ function cite(r,prior){
+  const k=prior?r.prior_source:r.source_id,loc=prior?r.prior_locator:r.locator;
+  return '<small>'+src(k)+' · '+sources[k].document_date+' · '+esc(loc)+'</small>'
+ }
+ function leg(r,prior){
+  return '<div><small>'+esc(term(prior?r.prior_stage:r.status))+' · '+(prior?r.prior_date:r.event_date)+'</small><p>'+esc(field(r,prior?'before':'after'))+'</p>'+cite(r,prior)+'</div>'
+ }
+ $('rows').innerHTML=rows.slice(start,start+batch()).map(r=>{
+  const flag=focusTypes.includes(r.change_type);
+  const links='<div class="legs">'+leg(r,true)+leg(r,false)+'</div>';
+  const badge='<span class="tag '+(flag?'amber':'')+'">'+esc(term(r.change_type))+'</span> ';
+  const state='<span class="tag '+(r.status==='pending_approval'?'pending':'')+'">'+esc(term(r.status))+'</span>';
+  return '<article class="pair"><div class="line"><small>'+countries()[r.market]+' · '+esc(field(inst[r.instrument_id],'mechanism'))+' · '+r.event_date+'</small><div>'+badge+state+'</div></div><h3>'+esc(field(r,'topic'))+'</h3>'+links+
+   '<div class="line notes"><span>'+esc(field(r,'interpretation'))+'</span><small>'+t('Group ','组 ')+esc(r.decision_group)+'</small></div></article>'
+ }).join('')||hint(t('No matches. Clear filters or choose a different market.','没有匹配的对照。请重置筛选或更换辖区。'));
+ $('prev').disabled=page===0;$('next').disabled=start+batch()>=n;$('export').disabled=!n;
+ $('position').textContent=n?(start+1)+'–'+Math.min(start+batch(),n)+' / '+n:''
+}
+const batch=()=>view==='changes'?8:30;
+function writeUrl(){
+ if(location.protocol==='file:')return;
+ const p=new URLSearchParams({lang,view,market});
+ if(view==='data')p.set('table',tab);
+ if(view==='changes')for(const [k,v] of Object.entries({kind,stage,status:outcome}))if(v!=='all')p.set(k,v);
+ history.replaceState(null,'','?'+p)
+}
+
 let end=meta.as_of;
 function timeline(){
- $('panel').innerHTML='<article class="card"><div class="line"><h3>'+t('Policy timeline','政策时间线')+'</h3><div class="tools"><label>'+t('Events through','事件截止日')+' <input id="cutoff" type="date" min="2021-01-01" max="'+meta.as_of+'" value="'+end+'"></label><button id="reset">'+t('Latest','最新')+'</button></div></div>'+hint(t('Filter by event date. A later source may document an earlier event. This is a chronology, not a reconstruction of all information available on that date.','按事件发生日筛选。后发文件可能回溯早期事件，这条时间线不能完整还原当时可得信息。'))+'<div class="rail" id="timeline"></div></article>';
+ $('panel').innerHTML='<article class="card"><div class="line"><h3>'+t('Policy timeline','政策时间线')+'</h3><div class="tools"><label>'+t('Events through','事件截止日')+' <input id="cutoff" type="date" min="2011-01-01" max="'+meta.as_of+'" value="'+end+'"></label><button id="reset">'+t('Latest','最新')+'</button></div></div>'+hint(t('Filter by event date. A year or month appears once that period has ended. A later source may document an earlier event.','按事件发生时间筛选。仅知年份或月份时，到该时段结束才显示。后发文件可能回溯早期事件。'))+'<div class="rail" id="timeline"></div></article>';
  $('cutoff').onchange=()=>{
  end=get('cutoff')||meta.as_of;
- const rows=D.events.filter(r=>selected(r,market)&&r.event_date<=end).reverse();
+ const rows=D.events.filter(r=>selected(r,market)&&periodEnd(r.event_date)<=end).reverse();
  $('timeline').innerHTML=rows.map(r=>'<div class="event"><time>'+r.event_date+'</time><div><small>'+countries()[rowMarket(r)]+' · '+term(r.event_type)+'</small>'+esc(field(r,'detail'))+'</div>'+src(r.source_id)+'</div>').join('')||hint(t('No earlier events in this sample.','样本内没有更早的事件。'));
  $('timeline').scrollTop=0;updateRows()
  };
@@ -120,6 +190,7 @@ function coverage(){
  $('entity').onchange()
 }
 const orders={
+ policy_changes:'event_date market topic change_type prior_stage before after status interpretation prior_date prior_source prior_locator source_id locator metric before_value after_value unit before_date after_date decision_group prior_event_id event_id change_id instrument_id',
  rules:'rule_id instrument_id status year_from year_to metric value upper_value unit operator basis version source_id locator note',
  events:'event_date instrument_id detail event_type source_id locator event_id',
  instruments:'instrument_id mechanism actor scope settlement source_id locator market',
@@ -131,10 +202,10 @@ const orders={
  outcomes:'outcome_id year population value unit release source_id metric data_cutoff locator note instrument_id',
  passenger_rates:'band example cabin sgd_per_pax areas source_id locator rate_id instrument_id'
 };
-const coded='status event_type listing previous_status current_status operator traffic kind cabin source_type date_type release'.split(' ');
+const coded='change_type prior_stage status event_type listing previous_status current_status operator traffic kind cabin source_type date_type release'.split(' ');
 function show(r,k){
  const x=field(r,k);if(x===''||x==null)return '—';
- if(['source_id','previous_source','current_source'].includes(k))return src(x);
+ if(['source_id','prior_source','previous_source','current_source'].includes(k))return src(x);
  if(k==='url')return src(r.source_id,t('Open','查看'));
  if(k==='event_id'&&tab==='levy_windows')return src(events[x].source_id,x);
  if(k==='market')return countries()[x];
@@ -143,16 +214,19 @@ function show(r,k){
  return esc(x)
 }
 let tab='rules',rows=[],page=0;
-const size=30;
+
 function updateRows(){
  const q=get('query').trim().toLowerCase(),m=$('filter')?get('filter'):view==='scope'?'EU':market;
  rows=D[tab].filter(r=>selected(r,m));
- if(view==='history')rows=rows.filter(r=>r.event_date<=end);
+ if(view==='changes')rows=rows.filter(r=>(kind==='all'||(kind==='focus'?focusTypes.includes(r.change_type):r.change_type===kind))&&(stage==='all'||r.prior_stage===stage)&&(outcome==='all'||r.status===outcome));
+ if(view==='history')rows=rows.filter(r=>periodEnd(r.event_date)<=end);
  if(view==='scope')rows=rows.filter(r=>r.kind===entity&&(!onlyChanges||r.previous_status!==r.current_status));
  if(q)rows=rows.filter(r=>Object.values(r).concat(Object.values(r).map(x=>labels[x]||'')).join(' ').toLowerCase().includes(q));
  page=0;pageRows()
 }
 function pageRows(){
+ if(view==='changes')return drawComparisons();
+ const size=batch();
  const cols=orders[tab].split(' '),start=page*size;
  $('count').textContent=rows.length+t(' records',' 条');
  $('rows').innerHTML='<thead><tr>'+cols.map(k=>'<th title="'+k+'">'+t(({icao:'ICAO',crco_id:'CRCO ID',iso2:'ISO 2',sgd_per_pax:'SGD / pax'})[k]||nice(k),header[k]||k)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(start,start+size).map(r=>'<tr>'+cols.map(k=>'<td class="'+(String(field(r,k)).length>23||['detail','note','title','population','scope','settlement','operator_name'].includes(k)?'long':'')+'">'+show(r,k)+'</td>').join('')+'</tr>').join('')+'</tbody>';
@@ -177,12 +251,12 @@ function table(initial){
 }
 function render(keep=false){
  const saved=keep?{q:get('query'),filter:$('filter')?.value,tab,page}:null;
- const views={lab:t('Policy examples','政策案例'),history:t('Timeline','政策时间线'),scope:t('EU coverage','欧盟名录'),data:t('Data & methods','数据与方法')};
+ const views={lab:t('Policy examples','政策案例'),changes:t('Policy changes','政策变更'),history:t('Timeline','政策时间线'),scope:t('EU coverage','欧盟名录'),data:t('Data & methods','数据与方法')};
  document.documentElement.lang=t('en','zh-CN');
  $('title').textContent=t('Global SAF Policy Database','全球可持续航空燃料政策数据库');
  document.title=$('title').textContent+' · '+views[view];
  $('back').textContent='← '+t('SAF Policy Research','SAF 政策研究');
- $('strap').textContent=t('Research pilot','研究试行版')+'  v'+meta.version+'　/　'+meta.as_of+'　/　'+D.events.length+t(' events',' 项事件')+'  ·  '+D.sources.length+t(' official sources',' 份官方资料');
+ $('strap').textContent=t('Research pilot','研究试行版')+'  v'+meta.version+'　/　'+meta.as_of+'　/　'+D.events.length+t(' events',' 项事件')+'  ·  '+D.policy_changes.length+t(' comparisons',' 条对照')+'  ·  '+D.sources.length+t(' official sources',' 份官方资料');
  $('download').textContent='↓ '+t('Download data (.zip)','下载数据包 (.zip)');
  if(location.protocol==='file:')$('download').href='https://leoglory730.github.io/saf/database/saf-data.zip';
  for(const id of ['zh','en']){
@@ -201,27 +275,25 @@ function render(keep=false){
  buttons('views',views,view,k=>{view=k;market=k==='lab'?(market==='all'?'EU':market):'all';render()});
  const options=countries();if(view==='lab')delete options.all;
  buttons('markets',view==='scope'||view==='data'?{}:options,market,k=>{market=k;render()});
- $('panel').innerHTML='';$('panel').oninput=null;
+ $('panel').innerHTML='';$('panel').oninput=null;$('db').innerHTML='';$('db').className=view==='changes'?'comparisons':'card';
  if(view==='lab'){
   lab();table(({EU:'outcomes',UK:'rules',SG:'levy_windows',HK:'events'})[market])
- }else if(view==='history'){table('events');timeline()}
+ }else if(view==='changes'){comparisons()}
+ else if(view==='history'){table('events');timeline()}
  else if(view==='scope'){table('list_changes');coverage()}
  else{
   $('panel').innerHTML='<div class="card"><h3>'+t('How to use this release','如何使用这个版本')+'</h3>'+hint(t('Read each rule with its status, years, denominator and source. A target, a proposed revision and a binding requirement have different effects. Dates are local calendar dates.','请同时查看规则状态、年份、分母与来源。政策目标、拟议修订和法定义务须分别处理。日期使用各地日历。'))+'<details><summary>'+t('Units, historical versions and limits','单位、历史版本与范围限制')+'</summary><div class="method">'+
+  t('<p>Policy changes compare a named baseline with a later decision or publication. Count decision groups separately from individual clauses. The source date may be later than the event date.</p>','<p>政策变更以具体方案为基准，逐项对照后续决定或文件。请区分决策组与条款数，资料日期可能晚于事件日期。</p>')+
   t('<p>Values use percentage points where unit = pct. Missing cells do not mean zero. Annual minima and multi-year averages can bind together. A legal date, the release of a report and its observation year are different.</p><p>UK main and PtL obligations already enter the total. Do not add across denominators. Classify the HEFA cap against the main obligation. Pending and historical paths are separate alternatives. Singapore requires both date tests.</p><p>European airport and operator tables use annual reference lists. Match airports by ICAO and operators by CRCO. Do not infer the existence of a route by pairing them.</p>','<p>单位 pct 按百分数记录，2 表示 2%。空值不代表零。年度下限与跨期平均可能同时适用。法律生效日、统计发布日期和观察年须分开。</p><p>英国主项和 PtL 已计入总额，不应跨分母相加。HEFA 上限以主项为分母。待批和历史路径应单独分析。新加坡征费需要同时满足两项日期条件。</p><p>机场按 ICAO 代码、运营人按 CRCO 编号匹配。两张名录无法直接证明实际航线存在。</p>')+
-  '</div></details><div class="refs"><a href="https://github.com/leoglory730/leoglory730.github.io/tree/main/saf/database">'+t('Methods & source files','方法说明与源文件')+'</a><a href="https://leoglory730.github.io/saf/database/archive/pilot-0.1.zip">'+t('Original pilot v0.1 (Chinese)','最初中文原型 v0.1')+'</a></div></div>';
+  '</div></details><div class="refs"><a href="https://github.com/leoglory730/leoglory730.github.io/tree/main/saf/database">'+t('Methods & source files','方法说明与源文件')+'</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.2.0.zip">v0.2.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/pilot-0.1.zip">'+t('Original pilot v0.1 (Chinese)','最初中文原型 v0.1')+'</a></div></div>';
   table(pick('table',Object.keys(tables()),'rules'))
  }
  if(saved){
   if($('table')){$('table').value=tab=saved.tab;$('filter').value=saved.filter}
   $('query').value=saved.q;updateRows();
-  page=Math.min(saved.page,Math.max(0,Math.ceil(rows.length/size)-1));pageRows()
+  page=Math.min(saved.page,Math.max(0,Math.ceil(rows.length/batch())-1));pageRows()
  }
  $('footer').innerHTML='<div class="line"><a href="https://leoglory730.github.io/">Changmin Jiang</a><a href="https://github.com/leoglory730/leoglory730.github.io/tree/main/saf/database">GitHub ↗</a></div>'+hint(t('Selected rules and official releases for four jurisdictions. Coverage is incomplete and has not been independently double-coded. Illustrations are separate from reported facts.','试行版只涵盖四个辖区的部分政策与官方数据，尚未逐条双人复核。模拟假设与报告事实分开保存。'));
- if(location.protocol!=='file:'){
-  const p=new URLSearchParams({lang,view,market});
-  if(view==='data')p.set('table',tab);
-  history.replaceState(null,'','?'+p)
- }
+ writeUrl()
 }
 render()

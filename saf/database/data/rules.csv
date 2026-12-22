@@ -172,3 +172,30 @@ R170,EU-S,COM(2021)561,historical_proposal,synthetic,2045,2049,annual_min,11,,pc
 R171,EU-S,COM(2021)561,historical_proposal,saf_total,2050,,annual_min,63,,pct,E6,Annex I,Historical proposal only.,提案规定的燃油体积,历史提案，仅用于还原当时信息。,Fuel volume in the proposal
 R172,EU-S,COM(2021)561,historical_proposal,synthetic,2050,,annual_min,28,,pct,E6,Annex I,Historical proposal only.,提案规定的燃油体积,历史提案，仅用于还原当时信息。,Fuel volume in the proposal
 R173,SG-T,Feb24,historical_target,uplift_goal,2026,,goal_start,1,,pct,S6,¶8,Original start target. See S4 for the updated schedule.,新加坡 SAF 加注,最初公布的起始目标，更多信息见 S4。,Singapore SAF uplift
+R174,HK-T,Sep25,historical_target,consumption_goal,2030,2030,range,1,2,pct,H10,Green aviation,Conditional on regional supply. See H14 for the later range.,香港机场离港航班,取决于区域供应，新区间见 H14。,Flights departing HKIA
+R175,EU-S,EP2022,historical_proposal,synthetic,2025,2025,annual_min,0.04,,pct,E15,Minimum shares,Selected parliamentary checkpoint only.,议会拟议燃料份额,仅为议会立场中的选定年份。,Proposed fuel share
+R176,EU-S,EP2022,historical_proposal,saf_total,2030,2030,annual_min,6,,pct,E15,Minimum shares,Selected parliamentary checkpoint only.,议会拟议燃料份额,仅为议会立场中的选定年份。,Proposed fuel share
+R177,EU-S,EP2022,historical_proposal,saf_total,2040,2040,annual_min,37,,pct,E15,Minimum shares,Selected parliamentary checkpoint only.,议会拟议燃料份额,仅为议会立场中的选定年份。,Proposed fuel share
+R178,EU-S,EP2022,historical_proposal,saf_total,2050,2050,annual_min,85,,pct,E15,Minimum shares,Selected parliamentary checkpoint only.,议会拟议燃料份额,仅为议会立场中的选定年份。,Proposed fuel share
+R179,EU-S,EP2022,historical_proposal,synthetic,2050,2050,annual_min,50,,pct,E15,Minimum shares,Selected parliamentary checkpoint only.,议会拟议燃料份额,仅为议会立场中的选定年份。,Proposed fuel share
+R180,UK-M,Jan25,enacted,min_ghg_saving,2025,,min,40,,pct,B22,GHG reductions,"Fossil comparator of 89 gCO₂e/MJ, see B11.",生命周期温室气体减排率,化石燃料基准为每兆焦 89 克二氧化碳当量，见 B11。,Lifecycle GHG savings
+R181,SG-A,Nov26,announced,min_ghg_saving,2027,,min,40,,pct,S20,¶2–4,Levy procurement only. CORSIA eligibility is also required. First planned delivery year.,相对传统航油的生命周期减排率,限征费采购，须同时符合 CORSIA 资格。年份为首批计划交付年。,Lifecycle savings vs conventional jet fuel
+R182,SG-A,Nov26,planned,initial_tender,2027,2027,range,20,30,kt,S20,¶4–5,Indicative first tender only. No award or delivery inferred.,首批招标，按计划交付年,仅为首批招标计划，不代表已授标或已交付。,"First tender, planned delivery year"
+R183,EU-S,Council2022,historical_proposal,saf_total,2025,2025,annual_min,2,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R184,EU-S,Council2022,historical_proposal,saf_total,2030,2030,annual_min,6,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R185,EU-S,Council2022,historical_proposal,synthetic,2030,2030,annual_min,0.7,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R186,EU-S,Council2022,historical_proposal,saf_total,2035,2035,annual_min,20,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R187,EU-S,Council2022,historical_proposal,synthetic,2035,2035,annual_min,5,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R188,EU-S,Council2022,historical_proposal,saf_total,2040,2040,annual_min,32,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R189,EU-S,Council2022,historical_proposal,synthetic,2040,2040,annual_min,8,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R190,EU-S,Council2022,historical_proposal,saf_total,2045,2045,annual_min,38,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R191,EU-S,Council2022,historical_proposal,synthetic,2045,2045,annual_min,11,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R192,EU-S,Council2022,historical_proposal,saf_total,2050,2050,annual_min,63,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R193,EU-S,Council2022,historical_proposal,synthetic,2050,2050,annual_min,28,,pct,E24,Annex I,"Council position, checkpoint year.",理事会拟议燃料份额,理事会立场，按节点年份。,Proposed fuel share
+R194,EU-S,EP2022,historical_proposal,saf_total,2025,2025,annual_min,2,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R195,EU-S,EP2022,historical_proposal,synthetic,2030,2030,annual_min,2,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R196,EU-S,EP2022,historical_proposal,saf_total,2035,2035,annual_min,20,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R197,EU-S,EP2022,historical_proposal,synthetic,2035,2035,annual_min,5,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R198,EU-S,EP2022,historical_proposal,synthetic,2040,2040,annual_min,13,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R199,EU-S,EP2022,historical_proposal,saf_total,2045,2045,annual_min,54,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share
+R200,EU-S,EP2022,historical_proposal,synthetic,2045,2045,annual_min,27,,pct,E25,"Figure 1, Parliament","Parliament position, checkpoint year.",议会拟议燃料份额,议会立场，按节点年份。,Proposed fuel share

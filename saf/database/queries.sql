@@ -22,3 +22,26 @@ WHERE market='EU' AND metric='saf_share' ORDER BY year;
 -- Compare list snapshots, preserving uncertainty and struck-out rows.
 SELECT kind, match_key, previous_status, current_status FROM list_changes
 WHERE previous_status<>current_status ORDER BY kind, match_key;
+
+-- Inspect policy status and baseline before counting a rollback.
+SELECT market, decision_group, change_type, prior_stage, status, COUNT(*) AS comparisons
+FROM policy_changes
+WHERE change_type IN ('relaxed','deferred','not_selected','not_retained','ended','on_hold')
+GROUP BY market, decision_group, change_type, prior_stage, status
+ORDER BY market, decision_group;
+
+-- Comparison baseline can reverse the sign for the same final law.
+SELECT prior_stage, before_value, after_value, value_change, prior_url, url
+FROM evidence_pairs WHERE market='EU' AND metric='saf_total_2050';
+
+-- Separate changes to sales from changes to the first covered departure.
+SELECT event_date, metric, before_date, after_date, days_shifted, status
+FROM evidence_pairs WHERE market='SG' AND unit='date' ORDER BY event_date,metric;
+
+-- A policy date may predate the linked evidence. Show both.
+SELECT change_id, prior_date, prior_document_date, event_date, document_date, prior_url, url
+FROM evidence_pairs WHERE prior_document_date>prior_date OR document_date>event_date;
+
+-- This condition deliberately excludes drafts, consultations and pending amendments.
+SELECT market, event_date, topic_en, topic_zh, prior_url, url
+FROM evidence_pairs WHERE change_type='ended' AND prior_stage='in_force';

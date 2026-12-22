@@ -6,7 +6,65 @@ This research pilot follows sustainable aviation fuel (SAF) policies in the Euro
 
 本试行版收录欧盟、英国、新加坡和中国香港的部分可持续航空燃料政策、历史变化、适用名录及实施结果。情景参数和计算结果不会写入官方数据表。尚未完成独立双人复核。引用时请同时注明数据库版本和原始文件。
 
-## Release 0.2.0 · 2026-12-22
+## Release 0.3.0 · 2026-12-22
+
+[Policy changes](https://leoglory730.github.io/saf/database/?lang=en&view=changes) · [政策变更](https://leoglory730.github.io/saf/database/?lang=zh&view=changes) · [放宽、延期、搁置与退出](https://leoglory730.github.io/saf/database/?lang=zh&view=changes&kind=focus) · [时间线](https://leoglory730.github.io/saf/database/?lang=zh&view=history) · [v0.2.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.2.0.zip)
+
+The release contains 122 dated events, 82 paired comparisons, 200 rule records and 97 official sources. The comparisons are grouped into 25 sets of related decisions or publications. The same document can change several clauses. The number of rows does not measure the number of independent policy shocks.
+
+本版包含 122 个事件、82 条条款对照、200 条规则记录和 97 份官方资料。将同一轮决定或文件中的关联对照归入 25 组。各组可涉及多个年份、交通类型、比较基准或条款。做事件研究前仍须核对信息首次公开日和政策之间的关联。
+
+| Jurisdiction / 辖区 | First record / 起点 | Events / 事件 | Comparisons / 对照 | Sources / 资料 | Main series / 主要范围 |
+|---|---|---:|---:|---:|---|
+| EU / 欧盟 | 2011 | 31 | 33 | 25 | Flightpath, ReFuelEU drafts, scope, synthetic floors, flexibility, ETS / 自愿路线图、立法版本、范围、合成燃料、灵活履约和碳配额 |
+| UK / 英国 | 2018-04 | 40 | 29 | 31 | RTFO transition, mandate, producer contracts, ETS / 原有激励退出、独立义务、生产商合同和碳市场 |
+| Singapore / 新加坡 | 2021-11 | 27 | 14 | 22 | Changi pilots, target, levy, SAFCo / 樟宜试点、目标、客货征费和集中采购 |
+| Hong Kong / 中国香港 | 2022-03 | 24 | 6 | 19 | Early fuel deliveries, consumption targets, infrastructure / 早期用油、使用目标和设施进度 |
+
+### How to read the comparisons / 如何解释对照
+
+- **EU** · Search for `saf_total_2050`. The same final 70% is 7 percentage points above the Commission proposal and 15 points below Parliament’s negotiating position. The Council's position is in `rules`. E25 Figure 1 resolves the repeated 2040 label in the E15 summary. In the 2022 positions, year bounds mark selected checkpoints. The 2030 synthetic annual floor and period average must be read together.
+- **UK** · Search for `min_ghg_saving` in the UK comparisons. The consultation anticipated at least 60%, the first response favoured 50% and the launch threshold was 40%. For the December 2026 package, keep `pending_approval` separate from the legal path. HEFA is capped as a share of the main obligation. A higher cap eases the restriction. Use the same denominator when comparing PtL obligations.
+- **Singapore** · A single deferral can affect ticket sales and departures, separately for passengers and cargo. Use `levy_windows` to reconstruct the timetable at each announcement. An early indicative cost cannot identify a fall in the amount actually charged.
+- **Hong Kong** · The upper endpoint of the 2030 range rose from 2% to 3%. The 1% lower endpoint remained. The 2028 milestone concerns a study. The series does not establish a binding company obligation or a cancellation.
+
+欧盟 2050 年的 70% 相对欧委会提案高 7 个百分点，相对议会立场低 15 个百分点。E15 摘要中重复出现 2040 年，2045 年数据以 E25 图一为准。议会及理事会路径按节点年收录。合成燃料的年度下限与期间平均须同时看。
+
+英国最低减排率先后经历首轮咨询预期至少 60%、首轮回应倾向 50%、启动时采用 40%。2026 年 12 月拟议调整仍待批准。HEFA 上限以主项为分母，上限提高意味着限制放宽。新加坡销售和离港日期分别变化，客货运分列。香港目标区间仅上端从 2% 升至 3%，2028 年是研究期限。现有材料不足以认定香港已经撤销过法定义务。
+
+### Change codes / 变更编码
+
+| Code | Interpretation | 判定口径 |
+|---|---|---|
+| `relaxed` | A less restrictive term relative to the named baseline | 相对列明基准放宽，须另看基准是否生效 |
+| `deferred` | Later date or documented delay | 时间推迟，含起草、评估及实施，须区分对象 |
+| `not_selected` | Screened out or another option chosen | 初评排除、明确否决或落选，含参与者建议 |
+| `not_retained` | A negotiating term omitted or narrowed in final legislation | 谈判主张未获保留或范围缩小 |
+| `ended` | A previously operating support route ceased | 已经运行的支持渠道终止，替代制度可同时启动 |
+| `on_hold` | Intervention deferred with work continuing | 暂缓介入，后续研究仍在继续 |
+| `review` | Review or future design work | 评估或后续设计，尚不能据此认定已实施 |
+| `strengthened` · `unchanged` | Higher ambition, coverage or stringency, or no change | 提高目标、扩大覆盖或收紧要求，以及维持不变 |
+| `redesigned` · `clarified` · `estimate_revised` | Changed structure, clarification or new cost estimate | 调整设计、明确口径或修订估算 |
+
+The “Easing, delays & dropped options” filter includes the first six codes. A wide filter helps discovery. To study a particular outcome, narrow it by `prior_stage` and `status`. `rejected` identifies an explicit refusal, `screened_out` an early screen and `not_chosen` an alternative passed over. `not_retained` describes a comparison of texts. `pending_approval` identifies a proposal. `superseded` marks an interim schedule. Changes in a numeric parameter do not by themselves establish changes in emissions or welfare.
+
+“只看放宽、延期、搁置与退出”合并表中前六类，用来发现线索。正式分析请按原方案阶段和结果状态再筛。明确否决、初评排除和其他方案胜出分别用 `rejected`、`screened_out`、`not_chosen`。文本对照不能证明某项立场曾经执行。待批和已被替代的过渡安排均单列。参数变化不能直接推出排放和福利变化。
+
+### Evidence and time / 证据和日期
+
+`policy_changes` stores a stable `change_id`, a `decision_group`, the baseline and outcome event IDs, stages, dates, source IDs, locators, bilingual summaries and interpretation. Join `prior_event_id` and `event_id` to `events` separately. The baseline and outcome may share a document or date when an assessment lists both an option and its disposition. For retrospective accounts the date identifies the documented milestone, which can differ from when an option was first discussed. For example, B2 reproduces the UK base path and a later proposal in parallel.
+
+Use the SQLite view `evidence_pairs` for direct URLs, source dates, signed arithmetic differences and elapsed calendar days. Percentage changes in `value_change` are percentage points. For a schedule change use `before_date` and `after_date`, independently of the announcement dates. Event and source dates preserve precision as YYYY, YYYY-MM or YYYY-MM-DD. A timeline cutoff includes partial dates only after the entire period has elapsed. Missing evidence is left blank. Official source titles may be abbreviated or translated.
+
+`policy_changes` 以稳定编号连接前后两端的事件、来源和原文位置。评估文件同时列出方案和结论时，两端可能同日同源。后发材料回溯早期方案时，日期对应可确认的节点，实际提出时间可能更早。例如 B2 在同一份指南中并列英国既定与拟议路径。
+
+SQLite 视图 `evidence_pairs` 提供双侧链接、文件日期、新值减原值及推迟天数。百分数差的单位是百分点。公告日期与适用日期分别记录。只知年、月的事件和资料保留原精度，时间线在整段时间结束后纳入该条。资料标题有缩写和译名。缺失不等于零，未检索到后续文件也不构成放弃证据。
+
+The review prioritises public consultations, official alternatives, legislative texts, decisions and implementation notices through 22 December 2026. Coverage excludes most domestic EU member-state measures, private contract histories, project-level funding decisions and unpublished deliberations. It does not establish exhaustive coverage or causal identification.
+
+本次追溯截至 2026 年 12 月 22 日，优先使用公开咨询、官方备选方案、立法文本、政策回应及实施公告。未穷尽欧盟成员国国内措施、企业合同、逐个项目资助及非公开讨论。
+
+## Previous release 0.2.0 · 2026-12-22
 
 - Compare the 2021 EU proposal with the enacted schedule, or the UK base path with changes pending parliamentary approval. Check both sale and departure dates for the Singapore levy. The Hong Kong study deadline is separate from the target year.
 - The timeline covers selected events since 2021. Its filter uses event dates. A later source may document earlier events. This filter alone cannot reconstruct market expectations at a historical date.
@@ -33,13 +91,14 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 | outcomes | Year, population, unit, release type and available data cutoff | 观察年、统计范围、单位、统计版本和已知截止日 |
 | airport_scope | Airport and reporting year, including flagged cases | 机场年度名录，含范围待确认项 |
 | operator_scope | CRCO identifier and reporting year, with page reference | 运营人年度名录，含来源页码和原文划除标记 |
+| policy_changes | Clause comparisons with baseline and outcome evidence, stages and status | 逐条前后方案对照、证据、阶段和结果状态 |
 | list_changes | Derived union of keys across the two annual lists. Regenerated on build | 两年名录并集及前后状态，每次构建重新生成 |
 | sources | Source URL, issuing institution, document date and date type | 来源网址、发布机构、文件日期与日期性质 |
 
 ### Interpretation / 口径
 
 - `pct` uses percentage points. A stored 2 represents 2%. Year bounds are inclusive. Blank cells do not mean zero. An open end does not turn a target into an annual obligation. Source dates can be publication, update or making dates. Official links can change in place.
-- EU annual synthetic minima sit inside the total and can coexist with a multi-year average. Only one supplier can pool its own airport deliveries. A regulatory share is distinct from a count of airports receiving SAF.
+- EU annual synthetic minima sit inside the total and can coexist with a multi-year average. Pooling applies separately to each supplier’s own airport deliveries. A regulatory share is distinct from a count of airports receiving SAF.
 - UK totals, main obligations and PtL components use two alternative denominators. Do not add across bases or paths. The source rounds totals separately. Only changed years of the proposed path are included. HEFA caps refer to the main obligation.
 - Singapore's passenger example assumes a normal one-way ticket with passenger status already classified. It excludes reissues, special exemptions, business aviation and cargo rates. Scope 1 allocation and physical supply are distinct.
 - Annual European Commission lists are informational. `not_listed` means missing from that snapshot. `struck_out` preserves a crossed-out source row. Neither establishes legal exemption. `listed_uncertain` flags LEAM in 2026. Totals exclude struck-out rows and include uncertain entries. European Commission airport lists are dated 2025-12-03 and 2026-12-15. Operator PDFs show updates of 2025-06-30 and 2026-12-15. These snapshots are not opening-year information sets. CRCO names can change. List totals may differ from the reporting population used by EASA.
@@ -51,10 +110,10 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 
 ## Maintaining a release / 维护与复现
 
-1. Add a source and record its date type. Append a stable ID for each new rule or event. Retain old versions. Keep provisional statistics distinct from final figures. Populate both languages for narrative fields. Keep unpublished or restricted data out of this public directory.
+1. Add a source and record its date type. Append a stable ID for each new rule or event. Retain old versions. Keep provisional statistics distinct from final figures. For a comparison, link both events and sources, assign a decision group and explain any revised scope. Populate both languages for narrative fields. Keep unpublished or restricted data out of this public directory.
 2. Update `release.json` and this changelog. For a new annual list, add the source and rows, update the two comparison years and the source links in `web/app.js`. For a new jurisdiction also add its labels and examples. Revise any dated editorial text and its tests when changing the featured facts.
 3. From this directory run `python3 tools/build.py` with Python 3.10+ and `node tools/test.mjs` with Node 20+. The build uses standard libraries only and checks joins, units, dates and policy arithmetic. Review generated `index.html` and `saf-data.zip` together before committing. Use the [example SQL](queries.sql) with the bundled SQLite file. The generated index works offline. External links and the full download require a connection.
 
 更新时先登记来源和日期性质，再追加规则和事件。旧版本、初步值和最终值分别保存。更改发布版本、比较年份或重点政策时同步更新说明、页面引用和测试。按上述命令生成网页及下载包。公开目录仅用于可公开的数据。GitHub 提交保留修改历史，更新须重新核对来源并提交。
 
-**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.2.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
+**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.3.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.

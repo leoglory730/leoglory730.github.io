@@ -1,35 +1,123 @@
 event_id,instrument_id,event_date,event_type,source_id,detail_en,detail_zh,locator
+EU01,EU-S,2011,roadmap,E12,The Commission and industry issued a voluntary roadmap for 2 million tonnes of aviation biofuels in 2020.,欧委会与业界提出自愿路线图，目标为 2020 年民航使用 200 万吨航空生物燃料。,"Launch declaration, opening"
+UK01,UK-F,2018-04-15,in_force,B9,The amended RTFO included renewable aviation turbine fuel in its certificate framework.,修订后的可再生运输燃料义务制度将可再生航空涡轮燃料纳入证书框架。,"Regs. 1, 8 and RTFO amendments"
+EU02,EU-S,2020-08-05,consultation,E13,The public consultation opened and ran until 28 October.,ReFuelEU 航空公众咨询启动，至 10 月 28 日结束。,Consultation period
+EU03,EU-S,2021-02-08,statement,E14,Eight transport ministers backed EU action on both SAF supply and demand.,八国运输部长联合支持欧盟从供需两端推动 SAF。,Synthetic SAF conference
 e15,EU-S,2021-07-14,proposal,E6,The Commission proposed a 5% SAF share for 2030.,欧委会提出 2030 年总份额为 5% 的方案。,Annex I(b)
+EU04,EU-S,2021-07-14,assessment,E14,The impact assessment screened out voluntary agreements alone and an intensive intra-EEA airline obligation.,影响评估剔除单靠自愿协议和仅对欧洲经济区内部航班施加强配比义务两案。,"§§5.6.1–2, 8"
+EU05,EU-U,2021-07-14,proposal,E6,The Commission proposed a 90% uplift rule for each operator at each covered airport.,欧委会提议按运营人与机场分别考核 90% 加油义务。,"Arts. 3, 5"
 e19,UK-M,2021-07-23,consultation,B5,The UK opened its first mandate consultation.,英国启动首轮 SAF 义务咨询。,Update log
-e16,EU-S,2022-06-02,general_approach,E8,The Transport Council reached a general approach.,欧盟运输理事会就提案达成共同立场。,Background
+SG01,SG-A,2021-11-10,procurement,S9,The partners invited proposals for delivering blended SAF to Changi.,试点伙伴邀请供应商提交向樟宜机场交付混合 SAF 的方案。,¶1
+SG02,SG-A,2021-11-13,trial,S9,"CAAS, Singapore Airlines and Temasek announced their pilot.",民航局、新航和淡马锡公布联合试点。,¶1
+SG03,SG-A,2022-02-11,procurement,S10,The partners selected ExxonMobil for supply and delivery in the pilot.,试点选定埃克森美孚负责供应和交付。,¶1
+HK01,HK-S,2022-03,trial,H3,A local airline used the first of two reported SAF batches at HKIA.,一家本地航空公司在香港机场使用了政府后来披露的两批 SAF 中的第一批。,"Reply, infrastructure"
+HK02,HK-S,2022-05-31,announcement,H6,The Airport Authority described Cathay Pacific’s corporate SAF programme for travel and airfreight customers.,机管局介绍国泰面向商务旅行及航空货运客户的企业 SAF 计划。,Programme description
+e16,EU-S,2022-06-02,general_approach,E24,"The Council backed 6% total in 2030, 63% in 2050 and a limited national option for higher synthetic shares.",理事会支持 2030 年总份额 6%、2050 年 63%，并提出有条件允许成员国提高合成燃料比例。,Cover note and Annex I
+SG04,SG-A,2022-06-08,announced,S11,"The pilot partners announced plans to offer 1,000 voluntary credits in July.","试点伙伴宣布计划于 7 月发售 1,000 份自愿凭证。",¶1
+EU06,EU-S,2022-07-07,amendment,E15,Parliament backed 85% total SAF and 50% synthetic aviation fuel in 2050 before negotiations.,欧洲议会全会在谈判前支持 2050 年 SAF 总份额 85%、合成燃料份额 50%。,Minimum shares
+SG05,SG-A,2022-07-07,trial,S12,Singapore Airlines and Scoot flights took on the first blended SAF under the trial at Changi.,新航和酷航航班在樟宜首次加注该试点的混合 SAF。,¶1
 e20,UK-M,2022-07-19,government_response,B5,The first consultation outcome set out a goal of at least 10% by 2030.,首轮咨询结果提出 2030 年至少达到 10%。,Outcome and update log
+UK02,UK-M,2022-07-19,government_response,B10,The government preferred a standalone scheme with tradable emissions-based credits and indicated a 50% minimum saving.,政府决定采用独立的可交易减排凭证制度，初步倾向于 50% 的最低减排率。,Minimum carbon savings and scheme design
+UK03,UK-F,2022-07-19,government_response,B10,The government confirmed that SAF incentives under the RTFO would end at the start of the SAF mandate.,政府确认独立 SAF 义务开始时停止原制度对 SAF 的激励。,"RTFO interaction, p. 73"
+HK03,HK-S,2022-07,trial,H3,A local airline used the second reported batch at HKIA.,一家本地航空公司在香港机场使用已披露的第二批 SAF。,"Reply, infrastructure"
+SG06,SG-T,2022-09-23,roadmap,S13,The advisory panel recommended a buyers’ club and an offtake mechanism. CAAS expected to publish its blueprint in 2023.,咨询小组建议建立买家联盟和承购机制。民航局当时计划在 2023 年发布蓝图。,Airline domain and ¶9
+EU21,EU-S,2022-09,negotiation,E25,Interinstitutional negotiations began after the two co-legislators established their positions.,欧洲议会与理事会各自确定立场后，启动机构间谈判。,Summary
+EU22,EU-S,2023-02,assessment,E25,"Parliament’s research service compared the three schedules, airport coverage and competing proposals for fine revenues.",欧洲议会研究处对照三条份额路径、机场覆盖及罚款用途提案。,"Figure 1, Scope, Revenue from fines"
 e21,UK-M,2023-03-30,consultation,B5,The second consultation addressed policy parameters.,英国启动第二轮咨询，细化履约参数。,Outcome and update log
 e17,EU-S,2023-04-25,provisional_agreement,E7,The Council and Parliament reached a provisional political agreement.,欧盟理事会和议会达成临时政治协议。,Opening paragraphs
+EU07,EU-A,2023-05-16,published,E23,The ETS amendment reserved up to 20 million allowances for eligible aviation fuels over 2024–30.,"碳交易修订指令为 2024 至 2030 年合格航空燃料预留最多 2,000 万份配额。","Art. 1(2), amended Art. 3c(6)"
+UK25,UK-E,2023-06,announced,B27,The UK ETS Authority committed to consulting on the SAF emissions claims of aircraft operators.,英国碳交易主管机构承诺就航空器运营人申报 SAF 减排量征求意见。,Consultation description
+EU08,EU-S,2023-09-13,adoption,E16,"Parliament approved the compromise, including the 70% total for 2050.",欧洲议会通过协商文本，内含 2050 年 70% 的总份额。,Plenary vote
 e18,EU-S,2023-10-09,adoption,E8,The Council adopted the regulation with a 6% share for 2030.,理事会通过法规，2030 年总份额提高至 6%。,Main provisions
+EU09,EU-S,2023-10-18,signature,E1,Parliament and Council signed Regulation (EU) 2023/2405 in Strasbourg.,欧洲议会和理事会在斯特拉斯堡签署 2023/2405 号条例。,Closing formula
+HK04,HK-T,2023-10-25,policy_address,H7,The Chief Executive tasked the Airport Authority with formulating a SAF action plan.,施政报告提出由机管局制定推动使用 SAF 的行动计划。,¶86(1)
 e01,EU-S,2023-10-31,published,E1,The regulation appeared in the Official Journal.,法规刊登于欧盟官方公报。,"OJ L, Art. 18"
+SG07,SG-A,2023-11-02,assessment,S14,"The pilot validated physical delivery. About two thirds of the 1,000 credits sold. CAAS was developing a longer-term offtake mechanism.","试点验证实物交付可行，1,000 份凭证约售出三分之二。民航局正在设计长期承购机制。",¶2–3
+EU10,EU-S,2023-11-20,in_force,E1,The regulation entered into force 20 days after publication.,条例在公布后第 20 日生效。,Art. 18
+EU11,EU-S,2024-01-01,application,E1,General application began. The supply and uplift provisions had a later start.,条例一般条款开始适用，供油与加油义务另有起算日。,Art. 18
 e23,SG-T,2024-02-19,announced,S6,The blueprint targeted 1% starting in 2026. A fixed levy lets actual purchase volumes vary with prices.,蓝图原定 2026 年以 1% 起步。固定征费下，实际采购量随价格调整。,¶8–10
+HK05,HK-T,2024-02,study_update,H3,The Airport Authority commissioned a study on promoting SAF use.,机管局委托开展推动使用 SAF 的研究。,"Reply, consultancy"
+SG08,SG-L,2024-03-05,statement,S15,The minister illustrated potential economy fares with three destination examples and confirmed the fixed budget approach.,部长以三个目的地举例说明经济舱可能增加的费用，确认固定预算做法。,Reply ¶1
 e26,HK-T,2024-03-13,study_update,H3,The government reported that the Airport Authority had commissioned a SAF study in February.,政府向立法会报告机场管理局已在当年 2 月启动 SAF 顾问研究。,Reply
+HK06,HK-S,2024-03-13,study_update,H3,The government reported that fuel infrastructure operators had completed sustainability certification work by the end of 2023.,政府披露机场供油设施营运商已在 2023 年底完成可持续性认证相关工作。,"Reply, certification"
+SG09,SG-L,2024-04-02,statement,S16,The ministry said the planned levy would cover business aviation departures as well.,交通部说明拟议征费也涵盖公务航空离港航班。,Reply ¶1
 e22,UK-M,2024-04-25,announced,B6,"The government announced 2% for 2025, 10% for 2030 and 22% for 2040.",政府公布 2025 年 2%、2030 年 10%、2040 年 22% 的路径。,Ministerial statement
+UK04,UK-M,2024-04-25,government_response,B11,The second response selected a 40% minimum saving and set buy-out terms for both obligations.,第二轮回应确定最低减排率为 40%，并分别确定两项义务的买断条件。,"Minimum GHG savings, buy-out"
+UK05,UK-R,2024-04-25,consultation,B12,"Four revenue certainty designs entered consultation, including two options based on the mandate.",四种收入保障方案进入咨询，其中两种直接利用 SAF 义务机制。,Original consultation
+EU12,EU-S,2024-07-01,deadline,E1,The deadline for the Commission to assess flexibility options fell due. Publication of a report is a separate step.,灵活履约方案评估期限届满。提交评估报告另属一个步骤。,Art. 15(2)
 e27,HK-T,2024-10-16,policy_address,H4,The Policy Address committed to setting a SAF consumption target.,施政报告提出设定 SAF 使用目标。,¶86(1)
+EU13,EU-S,2024-10-30,study_update,E17,The Commission told Parliament that the flexibility report needed more time because of the complexity of the issues.,欧委会答复议会，问题复杂，灵活履约报告需要更多时间。,Answer 1
+HK17,HK-T,2024-11-05,study_update,H18,The government told legislators that the Airport Authority study was complete and that a target announcement was planned for 2025.,政府告知议员机管局已完成顾问研究，拟于 2025 年公布目标。,"Meeting transcript, green aviation"
 e04,UK-M,2024-11-18,made,B1,The UK SAF Order was made.,SAF 法令制定。,Preamble
+UK06,UK-M,2024-12-19,guidance_update,B22,DfT explained the 40% minimum reduction and the separate certificate reward for actual savings.,英国交通部说明 40% 最低减排率及按实际减排量核发证书的规则。,GHG emissions reductions
+EU14,EU-S,2024-12,study_update,E18,The Commission and EASA began preparatory work on alternative SAF accounting arrangements.,欧委会与欧洲航空安全局开始研究其他 SAF 核算方式。,§6.2.3
 e02,EU-S,2025-01-01,application,E1,Supplier obligations under Article 4 began to apply.,第 4 条供油份额义务开始适用。,Art. 18
 e03,EU-U,2025-01-01,application,E1,Operator refuelling obligations under Article 5 began to apply.,第 5 条运营人加油义务开始适用。,Art. 18
 e05,UK-M,2025-01-01,in_force,B1,The UK SAF Order entered into force.,英国 SAF 法令生效。,Art. 1
+UK07,UK-F,2025-01-01,ended,B11,SAF support under the RTFO ended on transition to the standalone mandate. The RTFO continued for other fuels.,独立制度启动，原有 RTFO 对 SAF 的支持终止，其他燃料的 RTFO 制度继续。,"Introduction, RTFO transition"
+UK08,UK-R,2025-01-29,government_response,B13,DfT chose a guaranteed strike price contract from the four shortlisted designs.,英国交通部在四种入围机制中选择保证执行价合同。,Ch. 4
+HK07,HK-T,2025-02-26,statement,H8,The Budget reported completion of the study in 2024 and promised a target announcement in 2025.,财政预算案确认研究在 2024 年完成，计划于 2025 年公布使用目标。,¶176
+EU15,EU-S,2025-02-27,assessment,E18,The Commission saw no immediate case for amending the law to permit virtual certificate trading. Feasibility work continued.,欧委会当时认为无需立即修法引入虚拟证书交易，保留可行性研究。,§§6.2.2–3
+UK09,UK-R,2025-03-03,consultation,B14,Consultation opened on how industry should fund revenue certainty contracts.,启动收入保障合同的行业筹资方式咨询。,Publication history
+UK10,UK-R,2025-05-14,government_response,B14,DfT chose a variable supplier levy based on fossil aviation turbine fuel market shares.,英国交通部决定按化石航空涡轮燃料市场份额向供应商征收可变费用。,Outcome
+EU16,EU-A,2025-09-12,allocation,E21,The Commission adopted an ETS allowance allocation for eligible fuel use in 2024.,欧委会就 2024 年合格燃料使用通过碳配额分配决定。,Opening paragraph
 e28,HK-T,2025-09-17,policy_address,H5,The address outlined a Greater Bay Area supply chain and local blending plans.,施政报告提出发展大湾区供应链和在香港建设混配设施。,¶65(1)
+HK08,HK-T,2025-09-21,statement,H9,The bureau identified 2030 as the horizon and said it would publish the share later in the year.,运输及物流局说明目标年份为 2030 年，比例拟于年内另行公布。,SAF paragraph
+SG10,SG-L,2025-09-22,proposal,S17,"A bill proposed levy powers, a separate SAF fund and authority for central purchases and allocation of attributes.",法案拟授权征费、设立专门基金、集中采购并分配环境权益。,¶1–3
+HK09,HK-T,2025-09-29,announced,H10,"The bureau specified a conditional 1–2% share for 2030 departures, contingent on the regional industry and supply chain.",运输及物流局明确 2030 年离港航班 1% 至 2% 的目标，取决于区域产业、供应链和配套进展。,Green aviation paragraph
+HK18,HK-T,2025-09-29,statement,H17,"The bureau identified passenger affordability, local demand and supply, existing use and industry feedback as factors behind the range.",局方列出确定区间时的考虑，包括旅客负担能力、本地供需、使用情况和业界意见。,¶13
+SG11,SG-L,2025-10-14,statement,S18,The ministry explained its plan to exclude transit and transfer passengers to protect hub connectivity.,交通部解释拟豁免过境及转机旅客，以维护枢纽连通性。,¶8–9
+SG16,SG-L,2025-10-14,adoption,S21,Parliament passed the CAAS amendment establishing the statutory framework for the SAF levy.,国会通过民航局修订法案，确立 SAF 征费的法律框架。,Preamble
+UK11,UK-R,2025-10-16,consultation,B15,"The first detailed funding consultation covered the levy base, collection and reconciliation.",首轮详细筹资咨询讨论征费基数、收取和结算。,Original consultation
+HK10,HK-T,2025-10-21,reaffirmed,H11,"The transport secretary described 1–2% as a starting point, subject to regional development.",运输及物流局局长将 1% 至 2% 表述为起步目标，视区域产业发展而定。,SAF vision
 e29,EU-S,2025-10-22,release,E9,EASA published the 2024 supply baseline.,EASA 公布 2024 年供油基线。,Key findings
 e24,SG-A,2025-10-30,institution,S7,CAAS announced the establishment of SAFCo for central procurement.,民航局宣布成立 SAFCo，负责集中采购。,¶1
 e07,SG-L,2025-11-10,announced,S1,CAAS announced the original passenger and cargo schedule.,公布原客货征费时间表。,¶1
+SG17,SG-L,2025-11-11,assent,S21,The President assented to the amendment.,总统批准修订法。,Preamble
+UK24,UK-M,2025-12-22,consultation,B26,DfT reopened the evidence base on crop-derived SAF. Agricultural wastes and residues were already eligible subject to criteria.,英国交通部重新征集作物来源 SAF 的证据。符合条件的农业废物和残余物原已允许使用。,Scope of call
+UK12,UK-R,2026-01-12,consultation,B16,DfT sought views on contract terms and the process for the first allocation round.,英国交通部就合同主要条款及首轮分配程序征求意见。,Consultation description
+UK13,UK-R,2026-01-12,proposal,B17,"Pricing options included a revenue bonus, limiting supported volumes, specifying the sales process and requiring arm’s-length sales.",定价备选项包括销售奖励、限制受保数量、指定销售方式和要求独立交易。,§§1.59–1.62
+HK11,HK-T,2026-01-27,reaffirmed,H12,The bureau retained 1–2% and discussed exploring local blending with the Environment and Ecology Bureau.,运输及物流局维持 1% 至 2%，并提及与环境及生态局研究本地混配。,Green aviation paragraph
 e25,SG-A,2026-02-02,trial,S8,Nine firms joined the first voluntary central procurement trial.,九家企业参与首个自愿集中采购试点。,¶1
+UK14,UK-R,2026-03-05,royal_assent,B18,The Sustainable Aviation Fuel Act received Royal Assent. Individual contracts still required allocation.,可持续航空燃料法获御准，具体生产合同仍须另行分配。,Latest news
+UK26,UK-E,2026-03-23,consultation,B27,"The Authority opened consultation on SAF eligibility, emissions accounting, geography and verification.",主管机构启动 SAF 资格、排放核算、地域范围和核证咨询。,Consultation description
 e08,SG-L,2026-03-25,deferred,S2,CAAS deferred both sale and departure dates for passengers and cargo.,客货销售与离港起算日均推迟。,¶2–3
+SG12,SG-L,2026-04-07,reaffirmed,S19,"The ministry confirmed the March deferral in Parliament, citing the impact of the Middle East conflict.",交通部在国会确认 3 月延期决定，提及中东冲突对航空公司及旅客的影响。,Reply ¶1
 e31,UK-M,2026-05-13,release,B7,DfT released the fourth provisional figures for 2025.,英国发布 2025 年度第四次初步数据。,Release details
+UK22,UK-M,2026-06-16,consultation,B25,DfT sought evidence on advanced fuel availability and implementation risks.,英国交通部就先进燃料供应及实施风险征集证据。,Call for evidence
+UK15,UK-R,2026-06-22,government_response,B23,DfT chose monthly collection and aligned the exemption threshold with the mandate. Some reconciliation questions remained open.,英国交通部选择按月收取，豁免门槛与 SAF 义务一致，部分结算细节继续征求意见。,"Government decisions, pp. 15–17, 28–29"
+UK16,UK-R,2026-06-22,consultation,B19,The second levy design consultation sought further views on implementation.,第二轮征费设计咨询进一步征求实施意见。,Consultation description
+UK28,UK-M,2026-06-22,proposal,B29,DfT proposed that SAF supported by the revenue certainty mechanism could also earn mandate certificates.,英国交通部拟允许获收入保障机制支持的 SAF 同时获得义务证书。,"§5, Q7"
+HK12,HK-T,2026-06-23,reaffirmed,H13,The Acting Financial Secretary still cited 1–2% for departures by 2030.,署理财政司司长仍援引 2030 年离港航班 1% 至 2% 的目标。,SAF value chain
+UK17,UK-R,2026-07-13,plan,B24,The indicative timetable placed the first application window in Q1 2027 and awards from Q4 2028.,暂定首轮申请自 2027 年第一季度开放，合同自 2028 年第四季度起授出。,"Executive summary, §1.3"
 e32,UK-M,2026-07-23,release,B8,DfT released the fifth provisional figures for 2025.,英国发布 2025 年度第五次初步数据。,Release details
+EU17,EU-A,2026-07,proposal,E22,"The Commission proposed 110 million additional allowances for a broader mix of aviation measures, including electrification.",欧委会提议增加 1.1 亿份配额，支持范围包括航空电气化等措施，并非全部给 SAF。,ETS review paragraph
+SG13,SG-A,2026-08,trial,S3,SAFCo completed procurement for the first voluntary trial. The levy-funded procurement was still ahead.,SAFCo 完成首批自愿试点采购，征费出资采购尚待进行。,¶6
 e09,SG-L,2026-09-03,split,S3,CAAS confirmed the passenger schedule and deferred cargo by another year.,确认旅客时间表，货运再推迟一年。,"¶1, 7"
 e10,SG-A,2026-09-03,announced,S3,CAAS announced how levy-funded environmental attributes would be allocated.,公布征费采购对应的环境权益分配办法。,¶2–5
-e12,HK-T,2026-09-16,policy_address,H1,The address set out the 2030 target and a deadline of 2028 for the mandate study.,施政报告提及 2030 年目标，强制机制研究须在 2028 年或之前完成。,¶233
+EU18,EU-A,2026-09-08,allocation,E22,The Commission allocated about 5.2 million allowances to 130 operators for 2025 uptake.,欧委会就 2025 年实际使用量向 130 家运营人分配约 520 万份碳配额。,Opening paragraph
+e12,HK-T,2026-09-16,policy_address,H1,The Policy Address referred to the 1–3% range in the Five-Year Plan. A study of a mandatory mechanism is due by 2028.,施政报告援引五年规划中 1% 至 3% 的区间，要求最迟在 2028 年完成强制机制研究。,¶233
+HK13,HK-T,2026-09-16,plan,H14,The first Five-Year Plan put the 2030 consumption range at 1–3% for departures from HKIA.,首个五年规划将香港机场离港航班 2030 年使用目标列为 1% 至 3%。,Facilitating SAF industry development
+HK14,HK-S,2026-09-16,study_update,H1,The Policy Address described exploration of environmental products including SAF certificates on Core Climate.,施政报告提出在 Core Climate 探索包括 SAF 证书在内的环境权益产品。,¶234
 e34,EU-S,2026-09-17,release,E2,"EASA released results for 2025, the first mandate year.",EASA 发布 2025 年首个义务年度报告。,Press release
+SG14,SG-L,2026-09-21,made,S5,The SAF levy order was made ahead of its October commencement.,SAF 征费令制定，翌月生效。,Signature
+HK15,HK-S,2026-09-21,plan,H15,The bureau reported plans for Dongguan production before 2030 and a first local blending facility.,环境及生态局介绍东莞基地拟于 2030 年前投产，并正筹划香港首个混配设施。,New energy paragraph
 e11,SG-L,2026-10-01,in_force,S5,The levy order took effect. Passenger departure coverage starts later.,征费令生效，客运离港适用日期另计。,§1
+SG18,SG-L,2026-10-01,in_force,S22,The enabling amendment commenced on the same day as the levy order.,授权修订法与征费令同日生效。,§2
+HK16,HK-T,2026-10-02,reaffirmed,H16,The bureau repeated the 1–3% range and linked it to a goal of stable Dongguan output by 2030.,运输及物流局重申 1% 至 3%，并提出争取 2030 年东莞基地稳定生产。,Industry development paragraph
+UK18,UK-M,2026-10-06,consultation,B21,"Targeted stakeholder engagement began alongside consultation on three near-term pathways, ending 3 November.",配合三种近期路径的咨询，定向沟通启动，至 11 月 3 日结束。,"Ch. 1, stakeholder engagement and options"
 e13,HK-T,2026-10-07,reaffirmed,H2,The Transport and Logistics Bureau reiterated the study deadline.,运输及物流局重申完成强制机制研究的期限。,SAF paragraph
+HK19,HK-S,2026-10-15,study_update,H19,The transport secretary discussed the Dongguan site and expressed hope for news on Hong Kong blending. No opening was confirmed.,运输及物流局局长提及东莞基地，表示期待公布香港混配设施进展，未确认启用。,SAF paragraph
 e30,SG-T,2026-10-20,page_update,S4,The updated CAAS page records a 2027 start for the 1% uplift target.,民航局更新页面列明 1% 加注目标于 2027 年开始。,National SAF target and SAF Levy
+SG15,SG-A,2026-11-05,procurement,S20,CAAS required CORSIA eligibility and at least 40% lifecycle savings. The briefing envisaged blended deliveries from June 2027.,民航局要求符合 CORSIA 资格且生命周期减排至少 40%。简报预计 2027 年 6 月起交付混合燃料。,¶2–4
 e33,UK-M,2026-11-19,release,B3,DfT released the final figures for 2025.,英国发布 2025 年度最终数据。,Release details
+UK29,UK-E,2026-11-20,plan,B30,"The linking plan kept zero rating for eligible SAF and set out support of 1.5 million UK allowances through 2030, subject to implementation.",衔接方案保留合格 SAF 的零计排放待遇，并计划在 2030 年前提供 150 万份英国配额，尚待落实。,"Aviation, sustainable aviation fuel"
+UK27,UK-E,2026-11-30,release,B28,The Authority summarised 69 submissions and referred to the EU–UK linking agreement and future implementing legislation.,主管机构汇总 69 份意见，并提及英欧碳市场衔接协议及后续立法。,Introduction and overview of respondents
+UK19,UK-R,2026-12-10,referral,B20,The Subsidy Advice Unit accepted the referral for the proposed first allocation round.,英国补贴咨询组受理首轮分配方案审查申请。,Case timetable
 e14,UK-M,2026-12-14,government_response,B4,The government announced plans to relax the HEFA cap and reduce early PtL obligations.,政府宣布拟放宽 HEFA 计入上限，降低早期 PtL 义务。,Details
+UK20,UK-M,2026-12-14,government_response,B21,DfT preferred a partial adjustment over a freeze until 2032 and outlined a possible buy-out recycling mechanism.,英国交通部选择部分调整，未采纳整体推迟到 2032 年的方案，并提出回流买断款的设想。,Executive summary and pp. 17–20
+UK21,UK-R,2026-12-14,government_response,B21,The government declined to reserve a separate PtL budget in the first round and left future rounds open.,政府不拟在首轮为电制液体燃料单独预留资金，后续轮次保留调整空间。,"Support for advanced SAF production, p. 21"
+UK23,UK-M,2026-12-14,study_update,B21,DfT retained the PtL buy-out price. Decisions on support stacking and crop eligibility were still outstanding.,英国交通部保留 PtL 买断价，激励叠加及作物原料资格仍待另行回应。,pp. 21–22
 e06,UK-M,2026-12-16,guidance_update,B2,Guidance shows both paths. Lower 2028–31 PtL requirements still need parliamentary approval.,指南并列两条路径，2028–2031 年拟降低 PtL 子义务。修订仍待议会批准。,"§7.3, Tables 6A–6B"
+EU19,EU-S,2026-12-18,assessment,E19,"EASA examined staged options for book and claim, including safeguards against double counting.",欧洲航空安全局评估分阶段引入账簿申领的方案及防止重复计算的措施。,Report summary
+EU20,EU-S,2026-12-18,consultation,E20,The Commission opened a call for evidence on simpler compliance while retaining the targets.,欧委会启动简化履约程序的意见征集，说明保留现有目标。,Objectives and scope

@@ -56,11 +56,22 @@ for(const lang of ['en','zh']){
   if(y===2030&&b==='obligated_energy'){answer('0.139%');answer('11.111%')}
  }
  nav('markets',3);set('away',100);answer('0%');set('away',0);answer('2%');
- nav('views',1);set('cutoff','2021-12-31');assert.equal(page.eval('rows.length'),2);el('reset').click();assert.equal(page.eval('rows.length'),34);
- nav('views',2);assert.equal(page.eval('rows.length'),8);set('entity','operator');el('change').checked=false;el('change').onchange();
+ nav('views',1);assert.equal(page.eval('rows.length'),82);
+ set('kind','ended');test('rows','RTFO');assert.equal(page.eval('rows.length'),1);
+ set('kind','deferred');nav('markets',2);assert.equal(page.eval('rows.length'),8);
+ set('query','cargo');assert.equal(page.eval('rows.length'),4);
+ el('export').click();assert.equal((await page.download().text()).split('\r\n').length,5);
+ el('clear').click();nav('markets',1);set('query','saf_total_2050');test('rows','85%');test('rows','63%');test('rows','70%');
+ set('stage','parliament_position');assert.equal(page.eval('rows.length'),1);
+ el('clear').click();nav('markets',3);set('outcome','pending_approval');set('query','ptl_2030');test('rows','0.125%');
+ el('clear').click();el('focus').click();assert(page.eval('rows.every(r=>focusTypes.includes(r.change_type))'));
+ el('next').click();assert.equal(page.eval('page'),1);el('prev').click();assert.equal(page.eval('page'),0);
+ nav('views',2);set('cutoff','2011-06-30');assert.equal(page.eval('rows.length'),0);
+ set('cutoff','2021-12-31');assert.equal(page.eval('rows.length'),10);el('reset').click();assert.equal(page.eval('rows.length'),122);
+ nav('views',3);assert.equal(page.eval('rows.length'),8);set('entity','operator');el('change').checked=false;el('change').onchange();
  set('query','29980');test('rows','HAINAN AIRLINES');el(lang==='en'?'zh':'en').click();test('rows','HAINAN AIRLINES');
- nav('views',3);set('table','operator_scope');set('query','5800');test('rows','CATHAY PACIFIC');
- set('table','rules');set('query','synthetic');assert.equal(page.eval("rows.filter(r=>r.metric==='synthetic').length"),14);
+ nav('views',4);set('table','operator_scope');set('query','5800');test('rows','CATHAY PACIFIC');
+ set('table','rules');set('query','synthetic');assert.equal(page.eval("rows.filter(r=>r.metric==='synthetic').length"),25);
  el('export').click();assert.equal((await page.download().text()).split('\r\n').length,page.eval('rows.length')+1);
  for(const k of page.eval('Object.keys(D)')){
   set('table',k);set('filter','all');assert.equal(page.eval('rows.length'),page.eval('D[tab].length'));
@@ -68,6 +79,9 @@ for(const lang of ['en','zh']){
   assert(!el('rows').innerHTML.includes('undefined'));
  }
 }
+const pair=start('?lang=zh&view=changes&market=HK&kind=strengthened');
+pair.test('rows','上端');assert.equal(pair.eval('rows.length'),1);
+pair.el('en').click();pair.test('rows','upper endpoint');
 const deep=start('?lang=zh&view=scope');
 assert.equal(deep.el('title').textContent,'全球可持续航空燃料政策数据库');
-console.log('Passed both languages, four illustrations, history, coverage, CSV export and pagination.');
+console.log('Passed both languages, four illustrations, before/after evidence, history, coverage, CSV export and pagination.');
