@@ -6,6 +6,19 @@ This research pilot follows sustainable aviation fuel (SAF) policies in the Euro
 
 本试行版收录欧盟、英国、新加坡和中国香港的部分可持续航空燃料政策、历史变化、适用名录及实施结果。情景参数和计算结果不会写入官方数据表。尚未完成独立双人复核。引用时请同时注明数据库版本和原始文件。
 
+## Release 0.4.1 · 2026-12-22
+
+[UK projects](https://leoglory730.github.io/saf/database/?lang=en&view=projects) · [项目沿革](https://leoglory730.github.io/saf/database/?lang=zh&view=projects) · [进度与参与方变动等](https://leoglory730.github.io/saf/database/?lang=zh&view=projects&topic=focus) · [v0.4.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.4.0.zip)
+
+The UK collection now has 41 profiles, 81 sources and 128 project–source links. This update adds Craigmore in Northern Ireland and expands coverage of early-stage projects and technical milestones. All prior identifiers are retained. The 19 commercial profiles include proposed, reworked and suspended plans. A further 15 cover research or demonstration, five cover studies or site selection and two cover upstream supply. Use the profiles to locate evidence. These counts do not measure installed plants or independent investment decisions.
+
+英国部分现有 41 条档案、81 条来源和 128 条引用关系。新增北爱尔兰 Craigmore，补充多项早期工程与研发进展，保留已有编号。19 条商业档案包括拟建、改造及搁置方案，另有 15 条研发或示范、5 条研究或选址、2 条上游配套。这些数字不代表已建成工厂或独立投资决定的数量。表结构与解读方法沿用下方说明。
+
+Craigmore illustrates why dates and output definitions matter. Early reports described a biofuel plant opening. Later materials refer to SAF operations and certification steps. Neither the volume difference nor the dates alone establish a cut to final SAF capacity.
+
+Craigmore 早期资料讨论生物燃料厂开放，后续资料涉及 SAF 运营及认证进度。不可将不同产品的体积差直接当作航空燃料产能削减。
+
+
 ## Release 0.4.0 · 2026-12-22
 
 [UK project histories](https://leoglory730.github.io/saf/database/?lang=en&view=projects) · [英国项目沿革](https://leoglory730.github.io/saf/database/?lang=zh&view=projects) · [计划调整及参与方变化](https://leoglory730.github.io/saf/database/?lang=zh&view=projects&topic=focus) · [v0.3.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.3.0.zip)
@@ -145,4 +158,4 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 
 更新时先登记来源和日期性质，再追加规则和事件。旧版本、初步值和最终值分别保存。更改发布版本、比较年份或重点政策时同步更新说明、页面引用和测试。按上述命令生成网页及下载包。公开目录仅用于可公开的数据。GitHub 提交保留修改历史，更新须重新核对来源并提交。
 
-**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.4.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
+**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.4.1, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.

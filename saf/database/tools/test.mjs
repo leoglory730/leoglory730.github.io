@@ -94,9 +94,9 @@ for(const lang of ['en','zh']){
  set('query','Wastefront');assert.equal(p.eval('rows.length'),1);
  el('export').click();assert.equal((await p.download().text()).split('\r\n').length,2);
  el(lang==='en'?'zh':'en').click();test('rows','Sunderland');
- el('clear').click();assert.equal(p.eval('rows.length'),40);
- while(!el('next').disabled)el('next').click();assert.equal(p.eval('page'),4);
+ el('clear').click();assert.equal(p.eval('rows.length'),41);
+ while(!el('next').disabled)el('next').click();assert.equal(p.eval('page'),5);
  set('topic','exit');test('rows','GreenSky');assert.equal(p.eval('rows.length'),1);
- set('topic','scale');test('rows','Altalto');
+ set('topic','scale');test('rows','Altalto');el('clear').click();set('query','Craigmore');test('rows','2027');
 }
 console.log('UK profiles passed: bilingual filters, navigation, deep links, evidence links and CSV.');
