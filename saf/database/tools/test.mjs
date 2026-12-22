@@ -68,9 +68,9 @@ for(const lang of ['en','zh']){
  el('next').click();assert.equal(page.eval('page'),1);el('prev').click();assert.equal(page.eval('page'),0);
  nav('views',2);set('cutoff','2011-06-30');assert.equal(page.eval('rows.length'),0);
  set('cutoff','2021-12-31');assert.equal(page.eval('rows.length'),10);el('reset').click();assert.equal(page.eval('rows.length'),122);
- nav('views',3);assert.equal(page.eval('rows.length'),8);set('entity','operator');el('change').checked=false;el('change').onchange();
+ nav('views',4);assert.equal(page.eval('rows.length'),8);set('entity','operator');el('change').checked=false;el('change').onchange();
  set('query','29980');test('rows','HAINAN AIRLINES');el(lang==='en'?'zh':'en').click();test('rows','HAINAN AIRLINES');
- nav('views',4);set('table','operator_scope');set('query','5800');test('rows','CATHAY PACIFIC');
+ nav('views',5);set('table','operator_scope');set('query','5800');test('rows','CATHAY PACIFIC');
  set('table','rules');set('query','synthetic');assert.equal(page.eval("rows.filter(r=>r.metric==='synthetic').length"),25);
  el('export').click();assert.equal((await page.download().text()).split('\r\n').length,page.eval('rows.length')+1);
  for(const k of page.eval('Object.keys(D)')){
@@ -85,3 +85,18 @@ pair.el('en').click();pair.test('rows','upper endpoint');
 const deep=start('?lang=zh&view=scope');
 assert.equal(deep.el('title').textContent,'全球可持续航空燃料政策数据库');
 console.log('Passed both languages, four illustrations, before/after evidence, history, coverage, CSV export and pagination.');
+for(const lang of ['en','zh']){
+ const p=start('?view=projects&lang='+lang+'&topic=focus');
+ const {set,el,test}=p;
+ test('rows','Altalto');test('rows','Saltend');test('rows','https://');
+ set('topic','supply');assert.equal(p.eval('rows.length'),3);
+ set('facility','upstream');assert.equal(p.eval('rows.length'),2);
+ set('query','Wastefront');assert.equal(p.eval('rows.length'),1);
+ el('export').click();assert.equal((await p.download().text()).split('\r\n').length,2);
+ el(lang==='en'?'zh':'en').click();test('rows','Sunderland');
+ el('clear').click();assert.equal(p.eval('rows.length'),40);
+ while(!el('next').disabled)el('next').click();assert.equal(p.eval('page'),4);
+ set('topic','exit');test('rows','GreenSky');assert.equal(p.eval('rows.length'),1);
+ set('topic','scale');test('rows','Altalto');
+}
+console.log('UK profiles passed: bilingual filters, navigation, deep links, evidence links and CSV.');

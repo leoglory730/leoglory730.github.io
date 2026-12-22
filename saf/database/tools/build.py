@@ -6,8 +6,8 @@ from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
 META=json.loads((ROOT/'release.json').read_text())
-ORDER='sources instruments events policy_changes rules levy_windows passenger_rates outcomes airport_scope operator_scope'.split()
-FK=dict(source_id='sources',instrument_id='instruments',event_id='events')
+ORDER='sources instruments events policy_changes rules levy_windows passenger_rates outcomes airport_scope operator_scope uk_projects uk_evidence uk_links'.split()
+FK=dict(project_key='uk_projects',evidence_id='uk_evidence',source_id='sources',instrument_id='instruments',event_id='events')
 NUM={'before_value':'REAL','after_value':'REAL','previous_year':'INTEGER','current_year':'INTEGER','year':'INTEGER','year_from':'INTEGER','year_to':'INTEGER','sgd_per_pax':'REAL','value':'REAL','upper_value':'REAL'}
 def check(condition,message):
     if not condition: raise ValueError(message)
@@ -34,7 +34,7 @@ def read_table(name):
                     r[k]=(int if NUM[k]=='INTEGER' else float)(v)
                     check(math.isfinite(r[k]),loc)
                 elif not v: r[k]=None
-                elif k in ('event_date','document_date','prior_date'):
+                elif k in ('event_date','document_date','prior_date','source_date'):
                     check(end_date(v)<=META['as_of'],loc)
                 elif k in ('before_date','after_date'):
                     date.fromisoformat(v)
@@ -157,6 +157,11 @@ def pack(data,db_path):
         add('saf.sqlite',db_path.read_bytes())
 def main():
     data={name:read_table(name) for name in ORDER}
+    refs={(r['project_key'],r['evidence_id']) for r in data['uk_links']}
+    expected={(r['project_key'],k) for r in data['uk_projects'] for k in r['evidence_keys'].split()}
+    check(len(refs)==len(data['uk_links']) and refs==expected,'UK project evidence links')
+    check({k for _,k in refs}=={r['evidence_id'] for r in data['uk_evidence']},'unlinked UK sources')
+    check(all(r['summary_zh'] and r['summary_en'] for r in data['uk_projects']),'UK profiles')
     times=[end_date(e['event_date']) for e in data['events']]
     check(times==sorted(times),'Events must be chronological')
     data['list_changes']=changes(data)
@@ -168,6 +173,7 @@ def main():
             store(db,name,rows)
             check(db.execute('SELECT * FROM '+name+' ORDER BY rowid').fetchall()==[tuple(r.values()) for r in rows],name+' SQLite round trip')
         db.executescript("""
+        CREATE VIEW uk_project_evidence AS SELECT p.project_key,p.project_name,e.* FROM uk_projects p JOIN uk_links l USING(project_key) JOIN uk_evidence e USING(evidence_id);
         CREATE INDEX history_group ON policy_changes(market, decision_group, change_type);
         CREATE VIEW evidence_pairs AS
           SELECT p.*, a.document_date AS prior_document_date,b.document_date AS document_date,

@@ -45,3 +45,11 @@ FROM evidence_pairs WHERE prior_document_date>prior_date OR document_date>event_
 -- This condition deliberately excludes drafts, consultations and pending amendments.
 SELECT market, event_date, topic_en, topic_zh, prior_url, url
 FROM evidence_pairs WHERE change_type='ended' AND prior_stage='in_force';
+
+-- UK projects with reported changes to timing, scale or exit status
+SELECT project_key, project_name, project_scope, topics, summary_en, summary_zh
+FROM uk_projects WHERE topics LIKE '%timing%' OR topics LIKE '%scale%' OR topics LIKE '%exit%';
+-- Source dates are document dates and may be incomplete
+SELECT project_key, source_date, issuer, title, url FROM uk_project_evidence
+WHERE project_name LIKE '%DRAGON%' ORDER BY project_key,source_date IS NULL,source_date;
+

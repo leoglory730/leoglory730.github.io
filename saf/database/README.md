@@ -6,6 +6,35 @@ This research pilot follows sustainable aviation fuel (SAF) policies in the Euro
 
 本试行版收录欧盟、英国、新加坡和中国香港的部分可持续航空燃料政策、历史变化、适用名录及实施结果。情景参数和计算结果不会写入官方数据表。尚未完成独立双人复核。引用时请同时注明数据库版本和原始文件。
 
+## Release 0.4.0 · 2026-12-22
+
+[UK project histories](https://leoglory730.github.io/saf/database/?lang=en&view=projects) · [英国项目沿革](https://leoglory730.github.io/saf/database/?lang=zh&view=projects) · [计划调整及参与方变化](https://leoglory730.github.io/saf/database/?lang=zh&view=projects&topic=focus) · [v0.3.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.3.0.zip)
+
+The UK collection covers 40 profiles and 71 source records linked by 115 citations. It starts with the Green Fuels, Green Skies competition and three Advanced Fuels Fund windows. It adds historical proposals, refinery production, demonstrators and associated upstream suppliers identified in corporate reports, planning decisions, official documents and trade coverage. Overseas production for UK buyers alone is outside scope. This is a selective, retrospective collection. Some sources give earlier history. Neither a complete census nor a dated panel of information available to investors can be inferred from these summaries.
+
+英国部分收录 40 条档案、71 条来源和 115 条引用关系。以 Green Fuels, Green Skies 和三轮 Advanced Fuels Fund 名单为起点，从年报、规划决定、政府文件和行业报道补入早期项目、炼厂、试验装置及相关上游。单纯向英国供货的境外工厂不在范围内。公开摘要按截至本版的资料回溯整理，未逐项还原历史时点的信息集，覆盖仍有缺口。
+
+| File or view / 表与视图 | Use / 用法 |
+|---|---|
+| [uk_projects.csv](data/uk_projects.csv) | One profile per proposal, stage or facility. Stable project_key, site or developer location, scope, topics, bilingual summaries and space-separated evidence_keys. 每条对应一个方案、环节或设施。编号固定，标题可随新证据完善。 |
+| [uk_evidence.csv](data/uk_evidence.csv) | Source register. source_date can be a day, a month or blank. 资料日期保留日、月或空值，不能代替实际事件日期。 |
+| [uk_links.csv](data/uk_links.csv) | One project–source link per row. 每条为一对档案与来源编号。 |
+| uk_project_evidence | SQLite view joining profiles to source metadata. 关联项目和来源的视图。 |
+
+**Reading a profile / 如何读档案**
+
+- Scope describes intended scale or function. Commercial includes planned projects. A reported operating milestone can refer to equipment only. A single programme can involve multiple sites, stages and sponsors. Never sum profiles as plant counts or capacities.
+- Topics are non-exclusive. Timing, scale, scope, supply, partner and exit track different changes. The focus filter includes all six. Check the original milestones and the products covered. Capture equipment, pilot operation, full output and contracted supply have different meanings.
+- The GreenSky sources differ on cancellation versus suspension. A sponsor insolvency does not establish a UK exit. Missing updates do not establish failure. Financial announcements do not establish disbursement.
+- 项目范围反映计划规模或功能。商业档案也收录拟建方案，设备启动不代表整厂投运。不同版本、上下游及同一计划的不同厂址可能分列，不能汇总为独立工厂数或总产能。
+- 标签可重叠。重点筛选涵盖进度、规模、方案、供货、参与方及退出报道。核对技术路线、产品口径和里程碑后再比较年份与产量。
+- GreenSky 的来源分别使用取消和搁置两种表述。母公司破产、披露中断与项目退出分开处理。公告金额不能代替实际拨付。
+
+Keep UK profile IDs and evidence IDs stable across releases. Append new identifiers, maintain the link table and update evidence_keys together. Retain the previous release for comparison. Project sources have their own register, separate from the policy tables.
+
+后续更新沿用项目及资料编号，新增资料同步追加关联表和 evidence_keys。保留各版快照。项目来源与政策来源分表维护。
+
+
 ## Release 0.3.0 · 2026-12-22
 
 [Policy changes](https://leoglory730.github.io/saf/database/?lang=en&view=changes) · [政策变更](https://leoglory730.github.io/saf/database/?lang=zh&view=changes) · [放宽、延期、搁置与退出](https://leoglory730.github.io/saf/database/?lang=zh&view=changes&kind=focus) · [时间线](https://leoglory730.github.io/saf/database/?lang=zh&view=history) · [v0.2.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.2.0.zip)
@@ -116,4 +145,4 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 
 更新时先登记来源和日期性质，再追加规则和事件。旧版本、初步值和最终值分别保存。更改发布版本、比较年份或重点政策时同步更新说明、页面引用和测试。按上述命令生成网页及下载包。公开目录仅用于可公开的数据。GitHub 提交保留修改历史，更新须重新核对来源并提交。
 
-**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.3.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
+**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.4.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
