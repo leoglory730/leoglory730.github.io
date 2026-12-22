@@ -17,6 +17,7 @@ const t=(a,b)=>lang==='en'?a:b;
 const field=(r,k)=>r[k+'_'+lang]??r[k]??'';
 const countries=()=>({all:t('All markets','全部辖区'),EU:t('European Union','欧盟'),SG:t('Singapore','新加坡'),UK:t('United Kingdom','英国'),HK:t('Hong Kong','中国香港')});
 const tables=()=>({
+ uk_finance:t('UK company evidence','英国企业财务'),uk_filings:t('UK company sources','英国企业资料来源'),
  uk_months:t('UK spending files','英国月度支出表'),uk_funding:t('UK funding','英国资助'),
  uk_projects:t('UK project profiles','英国项目档案'),uk_evidence:t('UK project sources','英国项目来源'),uk_links:t('UK project citations','项目与来源对应'),
  policy_changes:t('Policy changes','政策变更'),rules:t('Policy rules','规则参数'),events:t('Policy events','政策事件'),instruments:t('Instruments','政策工具'),
@@ -94,6 +95,7 @@ const labels={
  published:'公布',application:'开始适用',made:'制定',in_force:'生效',government_response:'政府回应',guidance_update:'指南更新',announced:'宣布',deferred:'延期',split:'客货分开',policy_address:'施政报告',reaffirmed:'重申',proposal:'提案',general_approach:'共同立场',provisional_agreement:'临时协议',adoption:'通过',consultation:'咨询',institution:'机构设立',trial:'试点',study_update:'研究进度',release:'数据发布',page_update:'网页更新',historical_target:'历史目标',historical_proposal:'历史提案',enacted:'已制定',pending_approval:'待批准',target:'目标',conditional_target:'有条件目标',study:'研究',listed:'列名',not_listed:'未列名',listed_uncertain:'范围待确认',struck_out:'原文划除',pax:'旅客',cargo:'货物',airport:'机场',operator:'运营人',economy:'经济舱及超经',premium:'商务及头等舱',base:'既定',total_fuel:'总燃料',obligated_energy:'供应商义务基数',main_obligation:'主项义务',main:'主项',ptl:'电制液体燃料',total:'合计',hefa_cap:'HEFA 上限',annual_min:'年度下限',period_avg_min:'期间平均下限',max:'上限',min:'下限',gt:'超过',rate:'费率',range:'区间',goal_start:'目标起点',deadline:'期限',obligation:'义务',allowed:'允许',saf_total:'SAF 总份额',synthetic:'合成燃料',uplift:'加油比例',airport_pooling:'跨机场加权',saf_fine_floor:'罚款下限',main_buyout:'主项买断',ptl_buyout:'PtL 买断',carry_forward_main:'主项结转',scope1_threshold:'范围一门槛',uplift_goal:'加注目标',consumption_goal:'使用目标',mandate_study:'强制机制研究',pct:'百分数',million_t:'百万吨',million_L:'百万升',million_certificates:'百万张',count:'数量',flag:'标志',multiple:'倍数',year:'年份',reported:'报告值',final:'最终值',corrected:'更正版',law:'法规',statement:'声明',scope_list:'名录',announcement:'公告',statistics:'统计',agency_page:'机构网页',guidance:'指南',response:'回应',updated:'更新'
 };
 const header={
+ citation_key:'引文编号',company_no:'公司注册号',limit:'证据局限',registry:'备案目录',
  funding_key:'资助编号',call_no:'轮次',announced_gbp:'分配额（英镑）',traced_gbp:'可追踪支出（英镑）',gap_gbp:'差额（英镑）',entries:'记录数',first_spend:'最早记账日',last_spend:'最后记账日',periods:'月报链接',month:'月份',first_published:'首次发布',version_date:'版本日期',publication_url:'月报',asset_url:'原始数据',
  project_key:'档案编号',project_name:'名称',location:'地点',project_scope:'项目范围',topics:'追踪事项',summary:'沿革',evidence_keys:'来源编号',evidence_id:'来源编号',link_id:'关联编号',source_date:'资料日期',
  topic:'议题',before:'原方案',after:'后续安排',interpretation:'说明',prior_source:'原方案来源',prior_locator:'原方案出处',before_value:'原值',after_value:'新值',before_date:'原定日期',after_date:'调整日期',prior_date:'基准事件日期',prior_stage:'原方案阶段',change_type:'变化类型',prior_event_id:'基准事件编号',decision_group:'决策组',
@@ -254,8 +256,20 @@ function funding(){
  '<h4>'+t('Six largest differences between allocations and published spending','分配额与可追踪支出差额最大的六个项目')+'</h4>'+bars+
  hint(t('Parliament reported £135m allocated and £101m spent, each rounded separately. The table reconstructs spending from DfT disclosures over £25,000. Differences may reflect coverage, posting dates or grant revisions. They do not prove a withdrawal. The chart covers all awards. Search filters only the table below.','议会答复中分配额和支出额分别取整为 1.35 亿和 1.01 亿英镑。下表从交通部超过 2.5 万英镑的支出公开表重建。披露范围、记账时间或资助变更均会影响差额，不能据此认定撤资。上图固定展示全样本，检索仅筛选下表。'))+
  '<div class="refs">'+outbound('https://questions-statements.parliament.uk/written-questions/detail/2024-04-22/23052',t('Award amounts','议会分配明细'))+outbound('https://questions-statements.parliament.uk/written-questions/detail/2026-06-22/11739/',t('Official spending totals','政府支出答复'))+'<a href="?lang='+lang+'&view=data&table=uk_months">'+t('Monthly files','月度原表')+'</a><a href="?lang='+lang+'&view=projects">'+t('Project histories','项目沿革')+'</a></div></div>';
+ const cards=top.map(r=>{
+  const c=D.uk_finance.find(x=>x.funding_key===r.funding_key);
+  const links=D.uk_filings.filter(x=>x.funding_key===r.funding_key).map(e=>
+   '<li>'+outbound(e.url,e.title)+' · '+esc(e.locator)+(e.registry?' · '+outbound(e.registry,e.company_no):'')+'</li>').join('');
+  return '<details class="corp"><summary>'+esc(c.project_name)+'</summary><p>'+esc(field(c,'summary'))+'</p>'+hint(esc(field(c,'limit')))+'<ul>'+links+'</ul></details>'
+ }).join('');
+ const browse=(k)=>'<a href="?lang='+lang+'&view=data&table='+k+'">'+tables()[k]+' ↗</a>';
+ $('panel').innerHTML+='<div class="card finance"><h3>'+t('What the company records show','六个项目的企业财务与担保')+'</h3>'+
+ hint(t('Open each project for ownership, financing and claims evidence. No final DfT net settlement was located for any of the six. Window 2 normally reimburses evidenced costs in arrears. Unused annual budgets do not automatically carry over.','展开项目可查股权、融资及申报证据。六项均未找到交通部的最终净结算单。第二轮通常按合格费用事后报销，未用年度额度不会自动结转。'))+
+ '<div class="refs">'+browse('uk_finance')+browse('uk_filings')+outbound(D.uk_filings.find(e=>e.issuer==='DfT / Ricardo').url,t('Window 2 guidance','第二轮规则'))+'</div>'+cards+'</div>';
 }
 const orders={
+ uk_finance:'project_name summary limit project_key funding_key',
+ uk_filings:'project_name issuer company_no document_date title locator url registry funding_key project_key citation_key',
  uk_funding:'project_name call_no announced_gbp traced_gbp gap_gbp entries first_spend last_spend note periods project_key funding_key',
  uk_months:'month first_published version_date publication_url asset_url',
  uk_projects:'project_key project_name location project_scope topics summary evidence_keys',uk_evidence:'evidence_id issuer source_date title url',uk_links:'link_id project_key evidence_id',
@@ -280,7 +294,8 @@ function show(r,k){
  if(['source_id','prior_source','previous_source','current_source'].includes(k))return src(x);
  if(k==='project_scope')return esc(ukName(ukScopes,x));
  if(k==='topics')return esc(ukLabels(r).join(' · '));
- if(k==='url'&&tab==='uk_evidence')return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x)+'">'+t('Open','查看')+' ↗</a>';
+ if(k==='registry')return outbound(x,t('Register','目录'));
+ if(k==='url'&&['uk_evidence','uk_filings'].includes(tab))return '<a target="_blank" rel="noopener noreferrer" href="'+esc(x)+'">'+t('Open','查看')+' ↗</a>';
  if(k==='evidence_id')return '<a target="_blank" rel="noopener noreferrer" href="'+esc(ukSources[x].url)+'">'+esc(x)+' ↗</a>';
  if(k==='url')return src(r.source_id,t('Open','查看'));
  if(k==='event_id'&&tab==='levy_windows')return src(events[x].source_id,x);

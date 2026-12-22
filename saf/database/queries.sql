@@ -59,3 +59,8 @@ FROM uk_projects WHERE topics LIKE '%timing%' OR topics LIKE '%scale%' OR topics
 SELECT project_key, source_date, issuer, title, url FROM uk_project_evidence
 WHERE project_name LIKE '%DRAGON%' ORDER BY project_key,source_date IS NULL,source_date;
 
+
+-- One record per award even when several documents are cited
+SELECT f.project_name, f.gap_gbp, c.summary_en, c.limit_zh,
+ (SELECT count(*) FROM uk_filings s WHERE s.funding_key=c.funding_key) AS citations
+FROM uk_finance c JOIN uk_funding f USING(funding_key) ORDER BY f.gap_gbp DESC;

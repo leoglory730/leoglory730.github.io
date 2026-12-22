@@ -111,3 +111,15 @@ for(const lang of ['en','zh']){
  assert.equal(m.eval('rows.length'),45);m.test('rows','assets.publishing.service.gov.uk');
 }
 console.log('UK funding and monthly source links passed.');
+
+for(const lang of ['en','zh']){
+ const page=start('?view=funding&lang='+lang);
+ page.test('panel','Madison');page.test('panel','BFH AGIG');
+ assert.equal((page.el('panel').innerHTML.match(/<details class="corp">/g)||[]).length,6);
+ for(const [k,n] of [['uk_finance',6],['uk_filings',30]]){
+  const p=start('?view=data&lang='+lang+'&table='+k);
+  assert.equal(p.eval('rows.length'),n);p.test('rows',k==='uk_finance'?'Madison':'11691469');
+  p.el('export').click();assert.equal((await p.download().text()).split('\r\n').length,n+1);
+ }
+}
+console.log('UK finance evidence passed.');

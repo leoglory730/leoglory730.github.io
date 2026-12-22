@@ -6,6 +6,18 @@ This research pilot follows sustainable aviation fuel (SAF) policies in the Euro
 
 本试行版收录欧盟、英国、新加坡和中国香港的部分可持续航空燃料政策、历史变化、适用名录及实施结果。情景参数和计算结果不会写入官方数据表。尚未完成独立双人复核。引用时请同时注明数据库版本和原始文件。
 
+## Release 0.6.0 · 2026-12-23
+
+[Six cases](https://leoglory730.github.io/saf/database/?lang=en&view=funding) · [六项核查](https://leoglory730.github.io/saf/database/?lang=zh&view=funding) · [Sources / 来源](data/uk_filings.csv) · [v0.5.0 ZIP](archive/saf-data-0.5.0.zip)
+
+Six awards account for £34,504,868.12 of the £34,543,544.04 reconstructed difference. **uk_finance** summarises company disclosures and their limits. **uk_filings** links 30 citations to accounts, securities filings, company registers, statements and grant rules. Use funding_key to join to **uk_funding** and project_key for project histories. Aggregate spending before joining multiple citations. Company numbers are eight-character strings. Dates refer to publication or filing where known. Blank dates include live registers. PDF references count from the cover. Registry links provide an alternative to the PDF. The original spending series and its August 2026 endpoint are unchanged.
+
+Funding conditions vary by agreement. Under the [second window rules](https://www.ricardo.com/media/qoflif2j/aff-guidance-v31-window-2.pdf#page=17), the annual limit, eligible expenditure and milestone evidence matter for payment. Company income, debt, share issues and impairment cannot be netted against grant spending. For none of the six did we find a final government statement of project-level net payments and adjustments. Blank or unobserved values do not imply zero.
+
+六项差额共 34,504,868.12 英镑。**uk_finance** 列企业披露与证据边界，**uk_filings** 收录 30 条逐项引用，涵盖财报、证券披露、企业注册信息、公告与资助规则。funding_key 连接资助表，project_key 连接项目史。一个项目有多条引用，汇总支出请先按资助编号去重。公司注册号保留八位文本。日期为已知备案或发布日期，动态名册等可留空。页码从 PDF 封面起计，原件打不开时可按编号查备案目录。支出序列沿用原口径，月表截至 2026 年 8 月。
+
+合同条件因项目而异。第二轮拨款取决于年度额度、合格成本及里程碑证明。企业收入、负债、增资和股权减值均不能直接冲抵政府支出。六项均未找到可确认最终净拨付与调整的政府结算单。缺失不代表零。
+
 ## Release 0.5.0 · 2026-12-22
 
 [UK funding](https://leoglory730.github.io/saf/database/?lang=en&view=funding) · [英国资助](https://leoglory730.github.io/saf/database/?lang=zh&view=funding) · [Awards / 逐项金额](https://questions-statements.parliament.uk/written-questions/detail/2024-04-22/23052) · [Spend / 支出答复](https://questions-statements.parliament.uk/written-questions/detail/2026-06-22/11739/) · [v0.4.1 ZIP](archive/saf-data-0.4.1.zip)
@@ -171,4 +183,4 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 
 更新时先登记来源和日期性质，再追加规则和事件。旧版本、初步值和最终值分别保存。更改发布版本、比较年份或重点政策时同步更新说明、页面引用和测试。按上述命令生成网页及下载包。公开目录仅用于可公开的数据。GitHub 提交保留修改历史，更新须重新核对来源并提交。
 
-**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.5.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
+**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.6.0, 23 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
