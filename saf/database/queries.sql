@@ -1,3 +1,9 @@
+-- Aggregate both windows before interpreting any project total.
+SELECT project_key, project_name, sum(announced_gbp) AS allocation_gbp,
+       sum(round(traced_gbp*100))/100.0 AS gross_gbp,
+       sum(round(gap_gbp*100))/100.0 AS difference_gbp
+FROM uk_funding GROUP BY project_key, project_name ORDER BY difference_gbp DESC;
+
 -- Schedule announced by an information date. Vary this date to replay deferrals.
 WITH known AS (
  SELECT *, ROW_NUMBER() OVER (PARTITION BY traffic ORDER BY known_from DESC) AS seq

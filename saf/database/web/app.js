@@ -10,13 +10,14 @@ const get=id=>$(id).value;
 const param=new URLSearchParams(location.search);
 const pick=(key,choices,fallback)=>choices.includes(param.get(key))?param.get(key):fallback;
 let lang=pick('lang',['en','zh'],'en');
-let view=pick('view',['lab','changes','history','scope','projects','data'],'lab');
+let view=pick('view',['lab','changes','history','scope','projects','data','funding'],'lab');
 let market=pick('market',['EU','SG','UK','HK','all'],view==='lab'?'EU':'all');
 if(view==='lab'&&market==='all')market='EU';
 const t=(a,b)=>lang==='en'?a:b;
 const field=(r,k)=>r[k+'_'+lang]??r[k]??'';
 const countries=()=>({all:t('All markets','全部辖区'),EU:t('European Union','欧盟'),SG:t('Singapore','新加坡'),UK:t('United Kingdom','英国'),HK:t('Hong Kong','中国香港')});
 const tables=()=>({
+ uk_months:t('UK spending files','英国月度支出表'),uk_funding:t('UK funding','英国资助'),
  uk_projects:t('UK project profiles','英国项目档案'),uk_evidence:t('UK project sources','英国项目来源'),uk_links:t('UK project citations','项目与来源对应'),
  policy_changes:t('Policy changes','政策变更'),rules:t('Policy rules','规则参数'),events:t('Policy events','政策事件'),instruments:t('Instruments','政策工具'),
  outcomes:t('Reported outcomes','实施结果'),airport_scope:t('Airport lists','机场年度名录'),operator_scope:t('Operator lists','运营人年度名录'),
@@ -93,6 +94,7 @@ const labels={
  published:'公布',application:'开始适用',made:'制定',in_force:'生效',government_response:'政府回应',guidance_update:'指南更新',announced:'宣布',deferred:'延期',split:'客货分开',policy_address:'施政报告',reaffirmed:'重申',proposal:'提案',general_approach:'共同立场',provisional_agreement:'临时协议',adoption:'通过',consultation:'咨询',institution:'机构设立',trial:'试点',study_update:'研究进度',release:'数据发布',page_update:'网页更新',historical_target:'历史目标',historical_proposal:'历史提案',enacted:'已制定',pending_approval:'待批准',target:'目标',conditional_target:'有条件目标',study:'研究',listed:'列名',not_listed:'未列名',listed_uncertain:'范围待确认',struck_out:'原文划除',pax:'旅客',cargo:'货物',airport:'机场',operator:'运营人',economy:'经济舱及超经',premium:'商务及头等舱',base:'既定',total_fuel:'总燃料',obligated_energy:'供应商义务基数',main_obligation:'主项义务',main:'主项',ptl:'电制液体燃料',total:'合计',hefa_cap:'HEFA 上限',annual_min:'年度下限',period_avg_min:'期间平均下限',max:'上限',min:'下限',gt:'超过',rate:'费率',range:'区间',goal_start:'目标起点',deadline:'期限',obligation:'义务',allowed:'允许',saf_total:'SAF 总份额',synthetic:'合成燃料',uplift:'加油比例',airport_pooling:'跨机场加权',saf_fine_floor:'罚款下限',main_buyout:'主项买断',ptl_buyout:'PtL 买断',carry_forward_main:'主项结转',scope1_threshold:'范围一门槛',uplift_goal:'加注目标',consumption_goal:'使用目标',mandate_study:'强制机制研究',pct:'百分数',million_t:'百万吨',million_L:'百万升',million_certificates:'百万张',count:'数量',flag:'标志',multiple:'倍数',year:'年份',reported:'报告值',final:'最终值',corrected:'更正版',law:'法规',statement:'声明',scope_list:'名录',announcement:'公告',statistics:'统计',agency_page:'机构网页',guidance:'指南',response:'回应',updated:'更新'
 };
 const header={
+ funding_key:'资助编号',call_no:'轮次',announced_gbp:'分配额（英镑）',traced_gbp:'可追踪支出（英镑）',gap_gbp:'差额（英镑）',entries:'记录数',first_spend:'最早记账日',last_spend:'最后记账日',periods:'月报链接',month:'月份',first_published:'首次发布',version_date:'版本日期',publication_url:'月报',asset_url:'原始数据',
  project_key:'档案编号',project_name:'名称',location:'地点',project_scope:'项目范围',topics:'追踪事项',summary:'沿革',evidence_keys:'来源编号',evidence_id:'来源编号',link_id:'关联编号',source_date:'资料日期',
  topic:'议题',before:'原方案',after:'后续安排',interpretation:'说明',prior_source:'原方案来源',prior_locator:'原方案出处',before_value:'原值',after_value:'新值',before_date:'原定日期',after_date:'调整日期',prior_date:'基准事件日期',prior_stage:'原方案阶段',change_type:'变化类型',prior_event_id:'基准事件编号',decision_group:'决策组',
  date_type:'日期类型',source_type:'来源类别',document_date:'文件日期',title:'标题',url:'原文',issuer:'发布机构',source_id:'来源',locator:'原文位置',instrument_id:'工具编号',market:'辖区',actor:'主体',scope:'适用范围',mechanism:'政策工具',settlement:'履约安排',rule_id:'规则编号',version:'版本',status:'状态',metric:'指标',year_from:'起始年',year_to:'截止年',operator:'约束',value:'数值',upper_value:'上界',unit:'单位',basis:'分母或口径',note:'注释',event_id:'事件编号',event_date:'事件日期',event_type:'类型',detail:'事件',window_id:'窗口编号',known_from:'公告日期',traffic:'类别',sales_from:'销售起算日',departure_from:'离港起算日',rate_id:'费率编号',band:'区域',cabin:'客舱',sgd_per_pax:'每人新元',areas:'覆盖地区',example:'示例',outcome_id:'结果编号',year:'年份',population:'统计口径',release:'发布版本',data_cutoff:'数据截止日',airport_year:'机场年度编号',icao:'ICAO',iso2:'国家代码',listing:'列名状态',operator_year:'运营人年度编号',crco_id:'CRCO 编号',operator_name:'运营人原名',operator_state:'原文所属地',change_id:'记录编号',kind:'类别',match_key:'匹配码',name:'名称',previous_year:'前期年份',previous_status:'前期列名',current_year:'后期年份',current_status:'后期列名',previous_source:'前期来源',current_source:'后期来源'
@@ -240,7 +242,22 @@ function coverage(){
  };
  $('entity').onchange()
 }
+const months=by('uk_months','month');
+const gbp=x=>(x<0?'−':'')+'£'+Math.abs(x).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const outbound=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(title)+' ↗</a>';
+function funding(){
+ market='all';
+ const top=[...D.uk_funding].sort((a,b)=>b.gap_gbp-a.gap_gbp).slice(0,6);
+ const bars=top.map(r=>'<div class="fundrow"><span>'+esc(r.project_name)+'</span><div><i style="width:'+100*r.gap_gbp/top[0].gap_gbp+'%"></i></div><b>£'+(r.gap_gbp/1e6).toFixed(2)+'m</b></div>').join('');
+ $('panel').innerHTML='<div class="card"><h3>'+t('Advanced Fuels Fund · Windows 1 and 2','英国先进燃料基金 · 第一轮与第二轮')+'</h3>'+
+ stat([['£135.27m',t('Allocated across 14 awards','14 笔分配额')],['£100.73m',t('80 matched spending entries','匹配到 80 条支出')],['£34.54m',t('Difference, all awards','合计差额')]])+
+ '<h4>'+t('Six largest differences between allocations and published spending','分配额与可追踪支出差额最大的六个项目')+'</h4>'+bars+
+ hint(t('Parliament reported £135m allocated and £101m spent, each rounded separately. The table reconstructs spending from DfT disclosures over £25,000. Differences may reflect coverage, posting dates or grant revisions. They do not prove a withdrawal. The chart covers all awards. Search filters only the table below.','议会答复中分配额和支出额分别取整为 1.35 亿和 1.01 亿英镑。下表从交通部超过 2.5 万英镑的支出公开表重建。披露范围、记账时间或资助变更均会影响差额，不能据此认定撤资。上图固定展示全样本，检索仅筛选下表。'))+
+ '<div class="refs">'+outbound('https://questions-statements.parliament.uk/written-questions/detail/2024-04-22/23052',t('Award amounts','议会分配明细'))+outbound('https://questions-statements.parliament.uk/written-questions/detail/2026-06-22/11739/',t('Official spending totals','政府支出答复'))+'<a href="?lang='+lang+'&view=data&table=uk_months">'+t('Monthly files','月度原表')+'</a><a href="?lang='+lang+'&view=projects">'+t('Project histories','项目沿革')+'</a></div></div>';
+}
 const orders={
+ uk_funding:'project_name call_no announced_gbp traced_gbp gap_gbp entries first_spend last_spend note periods project_key funding_key',
+ uk_months:'month first_published version_date publication_url asset_url',
  uk_projects:'project_key project_name location project_scope topics summary evidence_keys',uk_evidence:'evidence_id issuer source_date title url',uk_links:'link_id project_key evidence_id',
  policy_changes:'event_date market topic change_type prior_stage before after status interpretation prior_date prior_source prior_locator source_id locator metric before_value after_value unit before_date after_date decision_group prior_event_id event_id change_id instrument_id',
  rules:'rule_id instrument_id status year_from year_to metric value upper_value unit operator basis version source_id locator note',
@@ -257,6 +274,9 @@ const orders={
 const coded='change_type prior_stage status event_type listing previous_status current_status operator traffic kind cabin source_type date_type release'.split(' ');
 function show(r,k){
  const x=field(r,k);if(x===''||x==null)return '—';
+ if(k.endsWith('_gbp')&&tab==='uk_funding')return gbp(x);
+ if(k==='periods'&&tab==='uk_funding')return x.split(' ').map(m=>outbound(months[m].publication_url,m)).join(' ');
+ if(k==='asset_url'||k==='publication_url')return outbound(x,k==='asset_url'?'CSV':t('Open','查看'));
  if(['source_id','prior_source','previous_source','current_source'].includes(k))return src(x);
  if(k==='project_scope')return esc(ukName(ukScopes,x));
  if(k==='topics')return esc(ukLabels(r).join(' · '));
@@ -299,7 +319,7 @@ function download(){
 }
 function table(initial){
  tab=initial;
- const lock=view==='scope'||view==='history';
+ const lock=view==='funding'||view==='scope'||view==='history';
  $('db').innerHTML='<div class="line"><h3>'+t('Research data','研究数据')+' <span class="tag" id="count"></span></h3><div class="tools">'+(lock?'':'<select aria-label="'+t('Table','数据表')+'" id="table">'+opts(Object.entries(tables()),tab)+'</select><select id="filter" aria-label="'+t('Market','辖区')+'">'+opts(Object.entries(countries()),market)+'</select>')+'<input type="search" aria-label="'+t('Search','搜索')+'" placeholder="'+(view==='scope'?t('Name or code','名称或编号'):t('Search records','搜索记录'))+'" id="query"><button id="export" class="primary">'+t('Export CSV','导出 CSV')+'</button></div></div>'+hint(t('Search across both languages. Export includes all matching rows and both languages. Scroll right for source details.','中英文均可搜索。导出包含全部匹配记录和双语字段。向右滚动可查来源。'))+'<div class="scroll"><table id="rows"></table></div><div class="line pager"><span id="position"></span><div class="tools"><button id="prev">'+t('Previous','上一页')+'</button><button id="next">'+t('Next','下一页')+'</button></div></div>';
  if(!lock){
  $('table').onchange=()=>{tab=get('table');$('query').value='';if(!D[tab].some(r=>selected(r,get('filter'))))$('filter').value='all';updateRows()};
@@ -309,7 +329,7 @@ function table(initial){
 }
 function render(keep=false){
  const saved=keep?{q:get('query'),filter:$('filter')?.value,tab,page}:null;
- const views={lab:t('Policy examples','政策案例'),changes:t('Policy changes','政策变更'),history:t('Timeline','政策时间线'),projects:t('UK projects','英国项目'),scope:t('EU coverage','欧盟名录'),data:t('Data & methods','数据与方法')};
+ const views={lab:t('Policy examples','政策案例'),changes:t('Policy changes','政策变更'),history:t('Timeline','政策时间线'),projects:t('UK projects','英国项目'),scope:t('EU coverage','欧盟名录'),data:t('Data & methods','数据与方法'),funding:t('UK funding','英国资助')};
  document.documentElement.lang=t('en','zh-CN');
  $('title').textContent=t('Global SAF Policy Database','全球可持续航空燃料政策数据库');
  document.title=$('title').textContent+' · '+views[view];
@@ -332,9 +352,9 @@ function render(keep=false){
  }
  buttons('views',views,view,k=>{view=k;market=k==='lab'?(market==='all'?'EU':market):'all';render()});
  const options=countries();if(view==='lab')delete options.all;
- buttons('markets',view==='scope'||view==='projects'||view==='data'?{}:options,market,k=>{market=k;render()});
+ buttons('markets',view==='funding'||view==='scope'||view==='projects'||view==='data'?{}:options,market,k=>{market=k;render()});
  $('panel').innerHTML='';$('panel').oninput=null;$('db').innerHTML='';$('db').className=['changes','projects'].includes(view)?'comparisons':'card';
- if(view==='projects'){projects()}else if(view==='lab'){
+ if(view==='funding'){funding();table('uk_funding')}else if(view==='projects'){projects()}else if(view==='lab'){
   lab();table(({EU:'outcomes',UK:'rules',SG:'levy_windows',HK:'events'})[market])
  }else if(view==='changes'){comparisons()}
  else if(view==='history'){table('events');timeline()}
@@ -343,7 +363,7 @@ function render(keep=false){
   $('panel').innerHTML='<div class="card"><h3>'+t('How to use this release','如何使用这个版本')+'</h3>'+hint(t('Read each rule with its status, years, denominator and source. A target, a proposed revision and a binding requirement have different effects. Dates are local calendar dates.','请同时查看规则状态、年份、分母与来源。政策目标、拟议修订和法定义务须分别处理。日期使用各地日历。'))+'<details><summary>'+t('Units, historical versions and limits','单位、历史版本与范围限制')+'</summary><div class="method">'+
   t('<p>Policy changes compare a named baseline with a later decision or publication. Count decision groups separately from individual clauses. The source date may be later than the event date.</p>','<p>政策变更以具体方案为基准，逐项对照后续决定或文件。请区分决策组与条款数，资料日期可能晚于事件日期。</p>')+
   t('<p>Values use percentage points where unit = pct. Missing cells do not mean zero. Annual minima and multi-year averages can bind together. A legal date, the release of a report and its observation year are different.</p><p>UK main and PtL obligations already enter the total. Do not add across denominators. Classify the HEFA cap against the main obligation. Pending and historical paths are separate alternatives. Singapore requires both date tests.</p><p>European airport and operator tables use annual reference lists. Match airports by ICAO and operators by CRCO. Do not infer the existence of a route by pairing them.</p>','<p>单位 pct 按百分数记录，2 表示 2%。空值不代表零。年度下限与跨期平均可能同时适用。法律生效日、统计发布日期和观察年须分开。</p><p>英国主项和 PtL 已计入总额，不应跨分母相加。HEFA 上限以主项为分母。待批和历史路径应单独分析。新加坡征费需要同时满足两项日期条件。</p><p>机场按 ICAO 代码、运营人按 CRCO 编号匹配。两张名录无法直接证明实际航线存在。</p>')+
-  '</div></details><div class="refs"><a href="https://github.com/leoglory730/leoglory730.github.io/tree/main/saf/database">'+t('Methods & source files','方法说明与源文件')+'</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.4.0.zip">v0.4.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.3.0.zip">v0.3.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.2.0.zip">v0.2.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/pilot-0.1.zip">'+t('Original pilot v0.1 (Chinese)','最初中文原型 v0.1')+'</a></div></div>';
+  '</div></details><div class="refs"><a href="https://github.com/leoglory730/leoglory730.github.io/tree/main/saf/database">'+t('Methods & source files','方法说明与源文件')+'</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.4.1.zip">v0.4.1 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.4.0.zip">v0.4.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.3.0.zip">v0.3.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/saf-data-0.2.0.zip">v0.2.0 ZIP</a><a href="https://leoglory730.github.io/saf/database/archive/pilot-0.1.zip">'+t('Original pilot v0.1 (Chinese)','最初中文原型 v0.1')+'</a></div></div>';
   table(pick('table',Object.keys(tables()),'rules'))
  }
  if(saved){

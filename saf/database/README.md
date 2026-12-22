@@ -6,6 +6,19 @@ This research pilot follows sustainable aviation fuel (SAF) policies in the Euro
 
 本试行版收录欧盟、英国、新加坡和中国香港的部分可持续航空燃料政策、历史变化、适用名录及实施结果。情景参数和计算结果不会写入官方数据表。尚未完成独立双人复核。引用时请同时注明数据库版本和原始文件。
 
+## Release 0.5.0 · 2026-12-22
+
+[UK funding](https://leoglory730.github.io/saf/database/?lang=en&view=funding) · [英国资助](https://leoglory730.github.io/saf/database/?lang=zh&view=funding) · [Awards / 逐项金额](https://questions-statements.parliament.uk/written-questions/detail/2024-04-22/23052) · [Spend / 支出答复](https://questions-statements.parliament.uk/written-questions/detail/2026-06-22/11739/) · [v0.4.1 ZIP](archive/saf-data-0.4.1.zip)
+
+The UK Department for Transport reported £135m allocated and £101m spent in Advanced Fuels Fund windows 1–2. Parliament gives a detailed allocation of £135,269,052. Across 80 rows in monthly DfT spending files, £100,725,507.96 can be matched to 14 awards for 13 profiles. The resulting £34,543,544.04 is a reconstruction. The two official totals are rounded independently. Project-level differences do not establish money withdrawn, returned or lost.
+
+英国交通部公布前两轮先进燃料基金合计分配约 1.35 亿英镑、支出约 1.01 亿英镑。按议会明细合计 135,269,052 英镑，按月度支出表匹配 80 条、100,725,507.96 英镑。两项相减为 34,543,544.04 英镑。官方两项总额分别取整。逐项差额不能直接认定为撤资、退还或损失。
+
+* **uk_funding** has one row per window and award. Join to uk_projects by project_key. Sum both windows for Lighthouse. announced_gbp is the parliamentary award. traced_gbp counts gross rows labelled AFF, matched on supplier, project and milestone sequence. gap_gbp is the signed difference. entries counts source rows. first_spend and last_spend delimit observed posting dates. periods lists distinct source months, separated by spaces. The table excludes other schemes and window 3.
+* **uk_months** maps each month from December 2022 through August 2026 to the DfT publication, CSV, first publication date and version date. The £25,000 disclosure threshold, ambiguous labels, potential duplication and partner payments limit coverage. A posting date need not equal a bank receipt or a milestone date. No grant closeout is inferred. Search the linked files for AFF and the relevant project or recipient, including Alfanar, Fulcrum, Nova and Arcadia. See row notes.
+
+**uk_funding** 按项目和轮次记录，以 project_key 连接项目档案。Lighthouse 需合并两轮。依次列出议会分配额、匹配支出毛额、两者之差、记录数及首末记账日。按 AFF 标签、收款主体、项目名与里程碑顺序核对。periods 按空格分隔，对应 **uk_months** 中 2022 年 12 月至 2026 年 8 月的英国交通部月报、CSV、首发日和版本日期。其他计划和第三轮另计。披露门槛、名称不一致、可能重复或合作方代收均会影响差额。记账时间不等同于到账或验收时间。相关疑点见逐行备注。
+
 ## Release 0.4.1 · 2026-12-22
 
 [UK projects](https://leoglory730.github.io/saf/database/?lang=en&view=projects) · [项目沿革](https://leoglory730.github.io/saf/database/?lang=zh&view=projects) · [进度与参与方变动等](https://leoglory730.github.io/saf/database/?lang=zh&view=projects&topic=focus) · [v0.4.0 ZIP](https://leoglory730.github.io/saf/database/archive/saf-data-0.4.0.zip)
@@ -158,4 +171,4 @@ Each table's first column is its primary key. In the download, CSV and SQLite co
 
 更新时先登记来源和日期性质，再追加规则和事件。旧版本、初步值和最终值分别保存。更改发布版本、比较年份或重点政策时同步更新说明、页面引用和测试。按上述命令生成网页及下载包。公开目录仅用于可公开的数据。GitHub 提交保留修改历史，更新须重新核对来源并提交。
 
-**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.4.1, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.
+**Suggested citation / 建议引用**　Global SAF Policy Database, research pilot v0.5.0, 22 December 2026, Changmin Jiang, [project page](https://leoglory730.github.io/saf/database/). Cite the relevant original sources alongside this release.

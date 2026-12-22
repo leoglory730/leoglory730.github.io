@@ -1,0 +1,15 @@
+﻿funding_key,project_key,market,project_name,call_no,announced_gbp,traced_gbp,gap_gbp,entries,first_spend,last_spend,periods,note_en,note_zh
+UKF04,UKP001,UK,Altalto Immingham,1,27000000,12504245.27,14495754.73,4,2023-05-25,2024-02-21,2023-05 2023-08 2023-11 2024-02,One March 2023 entry with a conflicting programme and project label is excluded.,2023 年 3 月有一笔计划和项目标签冲突的记录，未计入。
+UKF08,UKP024,UK,Arcadia eFuels · NABOO,2,12341000,3947000.00,8394000.00,5,2024-05-03,2025-06-20,2024-05 2024-07 2024-10 2025-05 2025-06,,
+UKF11,UKP006,UK,Project Speedbird,2,9063015,3367515.76,5695499.24,5,2024-12-05,2025-05-20,2024-12 2025-01 2025-03 2025-05,The award covers a partnership. Identified spending names Nova Pangaea. Partner coverage may be incomplete.,该项资助涉及多家合作方。已识别的支出指向 Nova Pangaea，可能漏掉其他合作方。
+UKF02,UKP005,UK,Fulcrum NorthPoint / NorthPointe,1,16764000,14622901.71,2141098.29,15,2023-04-13,2025-06-30,2023-04 2023-07 2023-08 2023-09 2023-12 2024-02 2024-04 2024-06 2024-08 2024-09 2024-12 2025-06,Two June 2025 entries have different transaction numbers but the same milestone and amount. Both count in gross spending.,2025 年 6 月两条记录里程碑和金额相同，交易编号不同，均计入毛额。
+UKF06,UKP023,UK,Jet – AB2L / A-Jet UK,2,4484000,2574511.22,1909488.78,6,2024-04-11,2025-05-16,2024-04 2024-05 2024-09 2024-11 2025-03 2025-05,,
+UKF10,UKP025,UK,Esso · Solent SAF,2,6065000,4195972.92,1869027.08,5,2024-09-19,2025-08-04,2024-09 2024-12 2025-04 2025-05 2025-08,,
+UKF14,UKP021,UK,Zero Petroleum · PMZ.2,2,3492100,3464529.74,27570.26,6,2024-02-09,2025-05-19,2024-02 2024-05 2024-08 2024-11 2025-02 2025-05,,
+UKF13,UKP012,UK,Willis · Carbonshift PtL,2,4721000,4710195.00,10805.00,2,2025-04-16,2025-05-21,2025-04 2025-05,,
+UKF09,UKP010,UK,ASAP-DAC / Project Starling,2,1376000,1375701.49,298.51,7,2024-05-09,2025-05-19,2024-05 2024-09 2024-11 2024-12 2025-03 2025-05,,
+UKF03,UKP011,UK,DRAGON I · LanzaTech,1,24960843,24960840.79,2.21,9,2023-03-17,2025-03-14,2023-03 2023-05 2023-08 2023-11 2024-02 2024-05 2024-09 2025-01 2025-03,,
+UKF12,UKP019,UK,OXEFUEL BIOGENIC,2,2814000,2813999.60,0.40,2,2024-06-07,2025-06-30,2024-06 2025-06,,
+UKF01,UKP003,UK,Lighthouse Green Fuels,1,11001000,11001000.00,0.00,2,2023-10-13,2025-04-01,2023-10 2025-04,One project in two windows. Timing and the later AFF212 label guide the split. Read the two rows together.,同一项目分获两轮资助。按时间及后期 AFF212 标签分轮，建议合并查看。
+UKF07,UKP003,UK,Lighthouse Green Fuels,2,8664000,8664000.00,0.00,3,2025-06-30,2025-07-23,2025-06 2025-07,One project in two windows. Timing and the later AFF212 label guide the split. Read the two rows together.,同一项目分获两轮资助。按时间及后期 AFF212 标签分轮，建议合并查看。
+UKF05,UKP018,UK,Velocys · e-Alto,1,2523094,2523094.46,-0.46,9,2023-03-29,2025-02-26,2023-03 2023-06 2023-08 2023-10 2024-02 2024-06 2024-08 2024-11 2025-02,Published entries exceed the award by 46 pence. The signed difference is retained.,记录合计比名单高 46 便士，保留原始差值。

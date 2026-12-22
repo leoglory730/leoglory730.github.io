@@ -100,3 +100,14 @@ for(const lang of ['en','zh']){
  set('topic','scale');test('rows','Altalto');el('clear').click();set('query','Craigmore');test('rows','2027');
 }
 console.log('UK profiles passed: bilingual filters, navigation, deep links, evidence links and CSV.');
+
+for(const lang of ['en','zh']){
+ const p=start('?view=funding&lang='+lang);
+ assert.equal(p.eval('rows.length'),14);p.test('panel','£34.54m');p.test('rows','gov.uk');
+ p.set('query','Altalto');assert.equal(p.eval('rows.length'),1);p.test('rows','14,495,754.73');
+ p.el(lang==='en'?'zh':'en').click();p.test('rows','Altalto');
+ p.el('export').click();assert.equal((await p.download().text()).split('\r\n').length,2);
+ const m=start('?view=data&table=uk_months&lang='+lang);
+ assert.equal(m.eval('rows.length'),45);m.test('rows','assets.publishing.service.gov.uk');
+}
+console.log('UK funding and monthly source links passed.');

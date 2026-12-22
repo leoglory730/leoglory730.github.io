@@ -6,9 +6,9 @@ from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
 META=json.loads((ROOT/'release.json').read_text())
-ORDER='sources instruments events policy_changes rules levy_windows passenger_rates outcomes airport_scope operator_scope uk_projects uk_evidence uk_links'.split()
+ORDER='sources instruments events policy_changes rules levy_windows passenger_rates outcomes airport_scope operator_scope uk_projects uk_evidence uk_links uk_funding uk_months'.split()
 FK=dict(project_key='uk_projects',evidence_id='uk_evidence',source_id='sources',instrument_id='instruments',event_id='events')
-NUM={'before_value':'REAL','after_value':'REAL','previous_year':'INTEGER','current_year':'INTEGER','year':'INTEGER','year_from':'INTEGER','year_to':'INTEGER','sgd_per_pax':'REAL','value':'REAL','upper_value':'REAL'}
+NUM={'announced_gbp':'INTEGER','traced_gbp':'REAL','gap_gbp':'REAL','entries':'INTEGER','call_no':'INTEGER','before_value':'REAL','after_value':'REAL','previous_year':'INTEGER','current_year':'INTEGER','year':'INTEGER','year_from':'INTEGER','year_to':'INTEGER','sgd_per_pax':'REAL','value':'REAL','upper_value':'REAL'}
 def check(condition,message):
     if not condition: raise ValueError(message)
 def end_date(v):
@@ -41,7 +41,7 @@ def read_table(name):
                 elif k in ('known_from','sales_from','departure_from','data_cutoff'):
                     date.fromisoformat(v)
                     if k not in ('sales_from','departure_from'):check(v<=META['as_of'],loc)
-                elif k=='url':check(urlparse(v).scheme=='https' and urlparse(v).hostname,loc)
+                elif k in ('url','publication_url','asset_url'):check(urlparse(v).scheme=='https' and urlparse(v).hostname,loc)
                 elif re.match(r'^\s*[+@=-]',v):raise ValueError(loc+' formula-like text')
             if name=='rules':
                 check(r['value'] is not None,loc)
@@ -157,6 +157,13 @@ def pack(data,db_path):
         add('saf.sqlite',db_path.read_bytes())
 def main():
     data={name:read_table(name) for name in ORDER}
+    months={r['month'] for r in data['uk_months']}
+    funding=data['uk_funding']
+    check(len(funding)==14 and len({r['project_key'] for r in funding})==13,'UK windows')
+    for r in funding:
+        check(set(r['periods'].split())<=months and r['first_spend']<=r['last_spend']<=META['as_of'],r['funding_key'])
+        check(r['announced_gbp']*100==round(100*r['traced_gbp'])+round(100*r['gap_gbp']),r['funding_key'])
+    check([sum(round(100*r[k]) for r in funding) for k in ('announced_gbp','traced_gbp','gap_gbp','entries')]==[13526905200,10072550796,3454354404,8000],'UK gross reconciliation')
     refs={(r['project_key'],r['evidence_id']) for r in data['uk_links']}
     expected={(r['project_key'],k) for r in data['uk_projects'] for k in r['evidence_keys'].split()}
     check(len(refs)==len(data['uk_links']) and refs==expected,'UK project evidence links')
