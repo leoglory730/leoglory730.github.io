@@ -1,0 +1,35 @@
+event_id,instrument_id,event_date,event_type,source_id,detail_en,detail_zh,locator
+e15,EU-S,2021-07-14,proposal,E6,The Commission proposed a 5% SAF share for 2030.,欧委会提出 2030 年总份额为 5% 的方案。,Annex I(b)
+e19,UK-M,2021-07-23,consultation,B5,The UK opened its first mandate consultation.,英国启动首轮 SAF 义务咨询。,Update log
+e16,EU-S,2022-06-02,general_approach,E8,The Transport Council reached a general approach.,欧盟运输理事会就提案达成共同立场。,Background
+e20,UK-M,2022-07-19,government_response,B5,The first consultation outcome set out a goal of at least 10% by 2030.,首轮咨询结果提出 2030 年至少达到 10%。,Outcome and update log
+e21,UK-M,2023-03-30,consultation,B5,The second consultation addressed policy parameters.,英国启动第二轮咨询，细化履约参数。,Outcome and update log
+e17,EU-S,2023-04-25,provisional_agreement,E7,The Council and Parliament reached a provisional political agreement.,欧盟理事会和议会达成临时政治协议。,Opening paragraphs
+e18,EU-S,2023-10-09,adoption,E8,The Council adopted the regulation with a 6% share for 2030.,理事会通过法规，2030 年总份额提高至 6%。,Main provisions
+e01,EU-S,2023-10-31,published,E1,The regulation appeared in the Official Journal.,法规刊登于欧盟官方公报。,"OJ L, Art. 18"
+e23,SG-T,2024-02-19,announced,S6,The blueprint targeted 1% starting in 2026. A fixed levy lets actual purchase volumes vary with prices.,蓝图原定 2026 年以 1% 起步。固定征费下，实际采购量随价格调整。,¶8–10
+e26,HK-T,2024-03-13,study_update,H3,The government reported that the Airport Authority had commissioned a SAF study in February.,政府向立法会报告机场管理局已在当年 2 月启动 SAF 顾问研究。,Reply
+e22,UK-M,2024-04-25,announced,B6,"The government announced 2% for 2025, 10% for 2030 and 22% for 2040.",政府公布 2025 年 2%、2030 年 10%、2040 年 22% 的路径。,Ministerial statement
+e27,HK-T,2024-10-16,policy_address,H4,The Policy Address committed to setting a SAF consumption target.,施政报告提出设定 SAF 使用目标。,¶86(1)
+e04,UK-M,2024-11-18,made,B1,The UK SAF Order was made.,SAF 法令制定。,Preamble
+e02,EU-S,2025-01-01,application,E1,Supplier obligations under Article 4 began to apply.,第 4 条供油份额义务开始适用。,Art. 18
+e03,EU-U,2025-01-01,application,E1,Operator refuelling obligations under Article 5 began to apply.,第 5 条运营人加油义务开始适用。,Art. 18
+e05,UK-M,2025-01-01,in_force,B1,The UK SAF Order entered into force.,英国 SAF 法令生效。,Art. 1
+e28,HK-T,2025-09-17,policy_address,H5,The address outlined a Greater Bay Area supply chain and local blending plans.,施政报告提出发展大湾区供应链和在香港建设混配设施。,¶65(1)
+e29,EU-S,2025-10-22,release,E9,EASA published the 2024 supply baseline.,EASA 公布 2024 年供油基线。,Key findings
+e24,SG-A,2025-10-30,institution,S7,CAAS announced the establishment of SAFCo for central procurement.,民航局宣布成立 SAFCo，负责集中采购。,¶1
+e07,SG-L,2025-11-10,announced,S1,CAAS announced the original passenger and cargo schedule.,公布原客货征费时间表。,¶1
+e25,SG-A,2026-02-02,trial,S8,Nine firms joined the first voluntary central procurement trial.,九家企业参与首个自愿集中采购试点。,¶1
+e08,SG-L,2026-03-25,deferred,S2,CAAS deferred both sale and departure dates for passengers and cargo.,客货销售与离港起算日均推迟。,¶2–3
+e31,UK-M,2026-05-13,release,B7,DfT released the fourth provisional figures for 2025.,英国发布 2025 年度第四次初步数据。,Release details
+e32,UK-M,2026-07-23,release,B8,DfT released the fifth provisional figures for 2025.,英国发布 2025 年度第五次初步数据。,Release details
+e09,SG-L,2026-09-03,split,S3,CAAS confirmed the passenger schedule and deferred cargo by another year.,确认旅客时间表，货运再推迟一年。,"¶1, 7"
+e10,SG-A,2026-09-03,announced,S3,CAAS announced how levy-funded environmental attributes would be allocated.,公布征费采购对应的环境权益分配办法。,¶2–5
+e12,HK-T,2026-09-16,policy_address,H1,The address set out the 2030 target and a deadline of 2028 for the mandate study.,施政报告提及 2030 年目标，强制机制研究须在 2028 年或之前完成。,¶233
+e34,EU-S,2026-09-17,release,E2,"EASA released results for 2025, the first mandate year.",EASA 发布 2025 年首个义务年度报告。,Press release
+e11,SG-L,2026-10-01,in_force,S5,The levy order took effect. Passenger departure coverage starts later.,征费令生效，客运离港适用日期另计。,§1
+e13,HK-T,2026-10-07,reaffirmed,H2,The Transport and Logistics Bureau reiterated the study deadline.,运输及物流局重申完成强制机制研究的期限。,SAF paragraph
+e30,SG-T,2026-10-20,page_update,S4,The updated CAAS page records a 2027 start for the 1% uplift target.,民航局更新页面列明 1% 加注目标于 2027 年开始。,National SAF target and SAF Levy
+e33,UK-M,2026-11-19,release,B3,DfT released the final figures for 2025.,英国发布 2025 年度最终数据。,Release details
+e14,UK-M,2026-12-14,government_response,B4,The government announced plans to relax the HEFA cap and reduce early PtL obligations.,政府宣布拟放宽 HEFA 计入上限，降低早期 PtL 义务。,Details
+e06,UK-M,2026-12-16,guidance_update,B2,Guidance shows both paths. Lower 2028–31 PtL requirements still need parliamentary approval.,指南并列两条路径，2028–2031 年拟降低 PtL 子义务。修订仍待议会批准。,"§7.3, Tables 6A–6B"

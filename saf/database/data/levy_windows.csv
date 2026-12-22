@@ -1,0 +1,7 @@
+window_id,event_id,instrument_id,known_from,traffic,sales_from,departure_from
+V1-pax,e07,SG-L,2025-11-10,pax,2026-04-01,2026-10-01
+V1-cargo,e07,SG-L,2025-11-10,cargo,2026-04-01,2026-10-01
+V2-pax,e08,SG-L,2026-03-25,pax,2026-10-01,2027-01-01
+V2-cargo,e08,SG-L,2026-03-25,cargo,2026-10-01,2027-01-01
+V3-pax,e09,SG-L,2026-09-03,pax,2026-10-01,2027-01-01
+V3-cargo,e09,SG-L,2026-09-03,cargo,2027-10-01,2028-01-01

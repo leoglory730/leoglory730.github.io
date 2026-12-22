@@ -1,0 +1,73 @@
+// Run from any directory. Exercise the exported application with a small DOM stand-in.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const data=html.split('id="data" type="application/json">')[1].split('</script>')[0];
+const code=html.split('<script>')[1].split('</script>')[0];
+function start(query){
+ const nodes=new Map();
+ let download;
+ function element(id){
+  const n={id,children:[],textContent:'',value:'',checked:false,style:{},parentElement:{scrollTo(){}},
+   setAttribute(k,v){this[k]=v},appendChild(o){this.children.push(o)},remove(){},click(){this.onclick?.()},
+   querySelectorAll(){return this.children.filter(n=>n.control)},
+   set innerHTML(html){
+    this._html=html;
+    const drop=e=>{nodes.delete(e.id);e.children.forEach(drop)};
+    this.children.forEach(drop);this.children=[];
+    const tags=/<(select|input|button|table|span|div|output)\b[^>]*\bid="([^"]+)"[^>]*>/g;
+    for(const m of html.matchAll(tags)){
+     const child=element(m[2]);
+     child.control=['select','input'].includes(m[1]);
+     if(m[1]==='select'){
+      const opts=[...html.slice(m.index).split('</select>')[0].matchAll(/value="([^"]*)"([^>]*)>/g)];
+      child.value=(opts.find(z=>z[2].includes('selected'))??opts[0])[1]
+     }else child.value=m[0].match(/value="([^"]*)"/)?.[1]??'';
+     child.checked=m[0].includes('checked');
+     this.children.push(child);nodes.set(m[2],child)
+    }
+   },get innerHTML(){return this._html}
+  };return n
+ }
+ for(const id of ['data','title','back','strap','en','zh','download','views','markets','panel','db','footer'])nodes.set(id,element(id));
+ const el=k=>nodes.get(k);
+ el('data').textContent=data;
+ const ctx=vm.createContext({document:{getElementById:el,createElement:element,body:element('body'),documentElement:{}},
+ location:{search:query,protocol:'https:'},history:{replaceState(){}},URLSearchParams,URL:{createObjectURL:x=>{download=x},revokeObjectURL(){}},Blob,setTimeout:()=>{}});
+ vm.runInContext(code,ctx);
+ const test=(key,what)=>assert.ok(el(key).innerHTML.includes(what),key+' missing '+what);
+ const set=(id,x)=>{el(id).value=String(x);if(el(id).onchange)el(id).onchange();else if(el(id).oninput)el(id).oninput();else el('panel').oninput()};
+ return {el,test,set,download:()=>download,eval:s=>vm.runInContext(s,ctx)}
+}
+for(const lang of ['en','zh']){
+ const page=start('?lang='+lang);
+ const {el,test,set}=page;
+ const answer=s=>test('ans',s);
+ const nav=(id,i)=>el(id).children[i].click();
+ answer('40 ');set('split',160);answer('2.00%');set('split',0);answer('160 ');
+ nav('markets',1);answer('2.80');set('sold','2026-09-30');answer('0.00');set('asof','e07');answer('2.80');
+ set('asof','e08');set('sold','2026-10-01');set('dep','2027-01-01');answer('2.80');set('dep','2026-12-31');answer('0.00');
+ set('asof','e09');set('dep','2027-01-01');set('cabin','premium');answer('11.20');set('od','transit');answer('0.00');
+ nav('markets',2);answer('0.125%');answer('93.92%');answer('74.74%');answer('10%');
+ for(const y of [2028,2029,2030,2031])for(const b of ['total_fuel','obligated_energy']){
+  set('year',y);set('basis',b);
+  assert(!el('ans').innerHTML.includes('NaN'));
+  if(y===2030&&b==='obligated_energy'){answer('0.139%');answer('11.111%')}
+ }
+ nav('markets',3);set('away',100);answer('0%');set('away',0);answer('2%');
+ nav('views',1);set('cutoff','2021-12-31');assert.equal(page.eval('rows.length'),2);el('reset').click();assert.equal(page.eval('rows.length'),34);
+ nav('views',2);assert.equal(page.eval('rows.length'),8);set('entity','operator');el('change').checked=false;el('change').onchange();
+ set('query','29980');test('rows','HAINAN AIRLINES');el(lang==='en'?'zh':'en').click();test('rows','HAINAN AIRLINES');
+ nav('views',3);set('table','operator_scope');set('query','5800');test('rows','CATHAY PACIFIC');
+ set('table','rules');set('query','synthetic');assert.equal(page.eval("rows.filter(r=>r.metric==='synthetic').length"),14);
+ el('export').click();assert.equal((await page.download().text()).split('\r\n').length,page.eval('rows.length')+1);
+ for(const k of page.eval('Object.keys(D)')){
+  set('table',k);set('filter','all');assert.equal(page.eval('rows.length'),page.eval('D[tab].length'));
+  while(!el('next').disabled)el('next').click();
+  assert(!el('rows').innerHTML.includes('undefined'));
+ }
+}
+const deep=start('?lang=zh&view=scope');
+assert.equal(deep.el('title').textContent,'全球可持续航空燃料政策数据库');
+console.log('Passed both languages, four illustrations, history, coverage, CSV export and pagination.');

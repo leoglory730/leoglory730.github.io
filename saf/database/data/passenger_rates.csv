@@ -1,0 +1,9 @@
+rate_id,instrument_id,band,cabin,sgd_per_pax,source_id,locator,areas_en,example_en,areas_zh,example_zh
+I-economy,SG-L,I,economy,1,S1,"¶3–5, Tables 1–2",Southeast Asia,Bangkok,东南亚,曼谷
+I-premium,SG-L,I,premium,4,S1,"¶3–5, Tables 1–2",Southeast Asia,Bangkok,东南亚,曼谷
+II-economy,SG-L,II,economy,2.8,S1,"¶3–5, Tables 1–2","Northeast Asia, South Asia, Australia and Papua New Guinea",Tokyo,东北亚、南亚、澳大利亚、巴布亚新几内亚,东京
+II-premium,SG-L,II,premium,11.2,S1,"¶3–5, Tables 1–2","Northeast Asia, South Asia, Australia and Papua New Guinea",Tokyo,东北亚、南亚、澳大利亚、巴布亚新几内亚,东京
+III-economy,SG-L,III,economy,6.4,S1,"¶3–5, Tables 1–2","Africa, Central and West Asia, Europe, Middle East, Pacific Islands and New Zealand",London,非洲、中西亚、欧洲、中东、太平洋岛屿、新西兰,伦敦
+III-premium,SG-L,III,premium,25.6,S1,"¶3–5, Tables 1–2","Africa, Central and West Asia, Europe, Middle East, Pacific Islands and New Zealand",London,非洲、中西亚、欧洲、中东、太平洋岛屿、新西兰,伦敦
+IV-economy,SG-L,IV,economy,10.4,S1,"¶3–5, Tables 1–2",Americas,New York,美洲,纽约
+IV-premium,SG-L,IV,premium,41.6,S1,"¶3–5, Tables 1–2",Americas,New York,美洲,纽约
